@@ -23,24 +23,24 @@ const systemsFlow = [
 
 const careerPath = [
   {
-    stage: "Electrical, industrial, and construction",
+    stage: "Construction and electrical systems",
     contribution:
-      "Safety, diagnostics, planning, documentation, and respect for real-world constraints.",
+      "Years as an electrical technician and union heat and frost insulator built practical problem-solving, technical precision, diagnostics, and systems thinking.",
   },
   {
-    stage: "i.c.stars and United client work",
+    stage: "i.c.stars and United Airlines D.A.S.H.",
     contribution:
-      "Software engineering, product delivery, stakeholder communication, and team execution under pressure.",
+      "Served as technical lead on a team that won a competitive United Airlines RFP, delivering an AI-enabled customer analytics platform for executives and analysts.",
   },
   {
     stage: "Independent products and systems",
     contribution:
-      "End-to-end ownership across full-stack products, applied AI workflows, and multi-service architecture.",
+      "Building SaaS products, mobile applications, multi-service automation platforms, AI-enabled applications, and software that interfaces with legacy hardware.",
   },
   {
     stage: "Aon Data & Analytics",
     contribution:
-      "Enterprise data and analytics development, business context, and a deeper understanding of data-driven operations.",
+      "Combining my technical background and construction industry experience to contribute to Power BI reporting, SharePoint/Power Platform automation, and enterprise data solutions.",
   },
 ];
 
@@ -82,18 +82,29 @@ export default function About() {
               About
             </p>
             <h1 className="mt-6 max-w-4xl text-4xl font-semibold leading-[1.02] tracking-[-0.045em] text-slate-950 sm:text-5xl lg:text-6xl">
-              I build systems that make complexity usable.
+              I build systems that solve real problems.
             </h1>
             <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-700 sm:text-xl">
-              I approach software and data by first understanding the problem,
-              how information moves, who owns each decision, where failure can
-              occur, and what the user needs to do with confidence.
+              I'm a software engineer driven by curiosity about how things work,
+              how they connect, and how they can be improved. My work spans
+              full-stack software engineering, systems architecture, data
+              analytics, business intelligence, and applied artificial
+              intelligence.
             </p>
             <p className="mt-5 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg">
-              That systems-first perspective grew through electrical,
-              industrial, construction, client-facing, and full-stack work. It
-              keeps the interface connected to the responsibilities underneath
-              it instead of treating polish as a substitute for clarity.
+              Currently, I work within Aon's Construction & Infrastructure Data
+              & Analytics team, where I combine my technical background and
+              previous construction industry experience to contribute to
+              data-driven solutions, business intelligence, and process
+              automation.
+            </p>
+            <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg">
+              My journey into technology is rooted in construction and
+              electrical systems. Although my tools have changed, my approach
+              remains the same: understand the problem, break it down, and build
+              something that works reliably. I believe technology is most
+              valuable when it simplifies complexity, empowers people, and
+              solves meaningful problems. Always learning. Always building.
             </p>
           </div>
 
@@ -230,9 +241,10 @@ export default function About() {
               Let’s build something useful.
             </h2>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
-              I’m interested in work involving software engineering, data and
-              analytics, backend and data systems, AI-enabled workflows, and
-              systems-oriented product development.
+              I'm particularly interested in system design, data integrity,
+              automation, business intelligence, and the relationship between
+              technology and business strategy—alongside full-stack software,
+              mobile, and desktop engineering.
             </p>
             <div className="mt-7 flex flex-wrap gap-2">
               {profile.targetAreas.map((area) => (

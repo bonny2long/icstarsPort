@@ -11,9 +11,9 @@ function SystemMap({ project }) {
       role="img"
     >
       <div className="flex items-center justify-between gap-4 text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-teal-200">
-        <span>System map</span>
+        <span>{project.visualTitle ?? "System map"}</span>
         <span className="rounded-full border border-emerald-300/30 bg-emerald-300/10 px-2.5 py-1 text-emerald-200">
-          Acceptance passed
+          {project.visualBadge ?? project.status ?? "Architecture"}
         </span>
       </div>
       <div className="my-6 grid grid-cols-2 gap-3">
@@ -31,7 +31,7 @@ function SystemMap({ project }) {
         ))}
       </div>
       <p className="border-t border-white/10 pt-4 text-xs leading-5 text-slate-400">
-        Safe intake → human-reviewed organization → private playback
+        {project.visualFooter ?? project.workMeta}
       </p>
     </div>
   );

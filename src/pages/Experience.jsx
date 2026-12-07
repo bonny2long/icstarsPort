@@ -1,11 +1,12 @@
 import { createElement } from "react";
-import { ArrowRight, BriefcaseBusiness, GraduationCap } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, GraduationCap, Wrench } from "lucide-react";
 import Section from "../components/layout/Section";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
 import SectionIntro from "../components/ui/SectionIntro";
 import { education, professionalDevelopment } from "../data/education";
 import { experience, priorExperience } from "../data/experience";
+import { skillGroups } from "../data/skills";
 
 function ExperienceEntry({ entry, headingAs = "h2", index }) {
   return (
@@ -83,12 +84,12 @@ export default function Experience() {
             title="Building range across software, data, analytics, and real-world systems."
             titleAs="h1"
             titleClassName="!text-4xl sm:!text-5xl"
-            subtitle="My current work adds enterprise analytics development to a background in full-stack engineering, client delivery, electrical systems, and industrial operations."
+            subtitle="My current work combines enterprise analytics, Power BI reporting, and workflow automation with a background in full-stack engineering, client delivery, electrical systems, and construction operations."
           />
           <Card eyebrow="Current chapter" title="Aon · Chicago">
             <p>
               Data & Analytics apprenticeship within Construction & Infrastructure,
-              paired with Harold Washington College coursework.
+              focused on BI, enterprise automation, and Harold Washington College coursework.
             </p>
           </Card>
         </div>
@@ -155,6 +156,35 @@ export default function Experience() {
               entry={entry}
               label="Professional development"
             />
+          ))}
+        </div>
+      </Section>
+
+      <Section>
+        <div className="flex items-center gap-3">
+          <Wrench className="h-5 w-5 text-teal-700" />
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+            Technical capabilities
+          </p>
+        </div>
+        <h2 className="mt-5 max-w-3xl text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+          Tools across software, data, enterprise automation, and AI.
+        </h2>
+
+        <div className="mt-9 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {skillGroups.map((group) => (
+            <Card key={group.title} title={group.title}>
+              <div className="flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-full border border-slate-200 bg-stone-50 px-3 py-1 text-xs font-semibold text-slate-700"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </Card>
           ))}
         </div>
       </Section>

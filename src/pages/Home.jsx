@@ -19,16 +19,16 @@ import { engineeringProfile } from "../data/skills";
 
 const profileIcons = {
   "Software Engineering": <Code2 className="h-5 w-5 text-teal-200" />,
-  "Data & Analytics": <BarChart3 className="h-5 w-5 text-teal-200" />,
-  "AI-Enabled Systems": <BrainCircuit className="h-5 w-5 text-teal-200" />,
-  "Systems Engineering": <Database className="h-5 w-5 text-teal-200" />,
+  "Data & Business Intelligence": <BarChart3 className="h-5 w-5 text-teal-200" />,
+  "Enterprise Automation & AI": <BrainCircuit className="h-5 w-5 text-teal-200" />,
+  "Systems Architecture": <Database className="h-5 w-5 text-teal-200" />,
 };
 
 const proofPoints = [
   ["Shipped", "Time Ledger + Chef BonBon"],
-  ["Delivered", "United Airlines client/RFP work"],
+  ["Delivered", "United Airlines D.A.S.H. RFP"],
   ["Current", "Aon Data & Analytics apprenticeship"],
-  ["Proven locally", "Four-application NAS platform"],
+  ["Systems & hardware", "NAS platform + NanoDash"],
 ];
 
 const selectedSlugs = [
@@ -100,8 +100,9 @@ export default function Home() {
             </p>
             <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
               Currently a {profile.currentRole} within {profile.currentCompany}'s{" "}
-              {profile.currentPractice} practice in Chicago, combining enterprise
-              analytics development with a full-stack engineering background.
+              {profile.currentPractice} team in Chicago, combining prior
+              construction industry experience with full-stack engineering,
+              business intelligence, and enterprise automation.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -133,8 +134,8 @@ export default function Home() {
                 Current profile
               </p>
               <p className="mt-4 max-w-xl text-2xl font-semibold tracking-tight text-white">
-                Software engineering depth with a growing enterprise data and
-                analytics focus.
+                Software engineering depth paired with enterprise data, BI, and
+                automation.
               </p>
 
               <div className="mt-7 grid gap-3 sm:grid-cols-2">
@@ -220,14 +221,14 @@ export default function Home() {
           <div>
             <SectionIntro
               eyebrow="Current Chapter"
-              title="Building at the intersection of software and data."
-              subtitle="In 2026 I joined Aon's Construction & Infrastructure practice as a Data & Analytics Apprentice. The role adds enterprise analytics, reporting, and data-platform development to the full-stack and AI systems work I built through i.c.stars and independent products."
+              title="Building at the intersection of software, data, and business operations."
+              subtitle="In 2026 I joined Aon's Construction & Infrastructure Data & Analytics team as an apprentice, contributing to Power BI reporting and SharePoint and Power Platform workflow automation while expanding my enterprise data skills."
             />
             <p className="mt-6 max-w-2xl text-base leading-7 text-slate-600">
-              Employer-supported coursework at Harold Washington College adds a
-              structured academic track alongside on-the-job learning. I describe
-              this chapter as development and training—real outcomes will be added
-              only as they are documented.
+              Employer-supported coursework at Harold Washington College and
+              Databricks training complement my independent work building SaaS
+              products, mobile applications, multi-service automation platforms,
+              and hardware-integrated software.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button to="/experience">View experience</Button>
@@ -262,9 +263,9 @@ export default function Home() {
           <SectionIntro
             eyebrow="About"
             eyebrowClassName="text-teal-200"
-            title="Industrial discipline, client-facing growth, and a software builder's mindset."
+            title="I build systems that solve real problems."
             titleClassName="text-white"
-            subtitle="My electrical, industrial, and construction background shaped how I think about safety, diagnostics, planning, documentation, and reliability under real constraints."
+            subtitle="My journey into technology is rooted in construction and electrical systems. Although my tools have changed, my approach remains the same: understand the problem, break it down, and build something that works reliably."
             subtitleClassName="text-slate-300"
           />
           <Button
