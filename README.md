@@ -13,7 +13,7 @@ I am a Software Engineer and Data & Analytics Apprentice at Aon within its Const
 - **Personal Media & NAS Automation Platform** — a locally validated four-service automation ecosystem (`Intake Watcher`, `Archive Assistant`, `Cleaner`, `BM Radio`) with planned TrueNAS deployment
 - **United Airlines D.A.S.H.** — a completed AI-enabled customer analytics platform delivered as technical lead in a competitive i.c.stars RFP
 - **NanoDash** — a Windows desktop systems & binary hardware integration app for second-generation iPod nano devices
-- **Boogie**, **SyncUp / ICAA**, and **Resume Agent** — mobile analytics, community operations, and AI workflow systems
+- **SyncUp / ICAA** and **Resume Agent** — community operations and AI workflow systems
 
 ## Stack
 

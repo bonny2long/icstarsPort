@@ -20,6 +20,7 @@ import workingImage from "../assets/photos/working.png";
 import bmRadioAudiobookImage from "../assets/projects/bm-radio/bm-radio-audiobook.jpg";
 import bmRadioLibraryImage from "../assets/projects/bm-radio/bm-radio-library.jpg";
 import bmRadioNowPlayingImage from "../assets/projects/bm-radio/bm-radio-now-playing.jpg";
+import nanoDashDesktopImage from "../assets/projects/nanodash/nanodash-desktop.png";
 
 export const projects = [
   {
@@ -624,81 +625,14 @@ export const projects = [
     note: "Built and validated on physical second-generation iPod nano hardware. The source repository is private.",
     status: "Hardware-validated build",
     workMeta: "Python · Windows · WebView2 · FFmpeg · Binary parsing",
+    image: nanoDashDesktopImage,
     imageAlt:
-      "NanoDash systems pipeline showing binary parser, field preservation, staged verification, and atomic hardware replacement",
-    visualTitle: "Binary hardware pipeline",
-    visualBadge: "Hardware validated",
-    visualLabels: [
-      "Binary Parser",
-      "Field Preservation",
-      "Staged Verification",
-      "Atomic Write & Rollback",
-    ],
-    visualFooter:
-      "Parse proprietary DB → preserve undocumented fields → byte-exact verify → atomic write",
+      "NanoDash Windows desktop interface showing iPod nano library browser, device status, and Disk Mode recovery guidance",
     media: {
-      kind: "system",
+      kind: "desktop",
       tone: "ink",
-    },
-  },
-  {
-    slug: "boogie",
-    eyebrow: "Mobile product & venue analytics",
-    title: "Boogie",
-    shortTitle: "Boogie",
-    summary:
-      "A nightlife discovery and venue analytics platform uniting a React Native/Expo consumer mobile app, a React venue analytics dashboard, a Fastify + Prisma API, shared TypeScript packages, and PostgreSQL with PostGIS.",
-    secondary:
-      "In development—combining location-based venue discovery for guests with attendance, dwell time, DJ impact, and pricing analytics for venues.",
-    highlights: [
-      "Consumer-facing mobile application built with React Native and Expo for location-based venue discovery.",
-      "Venue analytics dashboard built with React and TypeScript covering attendance, dwell time, DJ impact, and pricing.",
-      "Fastify backend API with Prisma ORM and shared TypeScript packages across mobile, web, and server.",
-      "PostgreSQL and PostGIS geospatial database containerized with Docker.",
-    ],
-    problem:
-      "Guests looking for nightlife rely on fragmented social feeds without live local context, while venues lack structured analytics connecting attendance patterns, dwell time, DJ bookings, and pricing decisions.",
-    systemTitle: "Platform architecture & stack",
-    systemText:
-      "Boogie connects a consumer mobile client and a venue BI dashboard through a Fastify API, shared TypeScript packages, and a PostgreSQL/PostGIS geospatial backend.",
-    system: [
-      "React Native and Expo mobile application for location-based nightlife discovery.",
-      "React and TypeScript venue analytics dashboard presenting attendance, dwell time, DJ impact, and pricing signals.",
-      "Fastify API and Prisma data layer backed by PostgreSQL and PostGIS geospatial indexing.",
-      "Shared TypeScript packages keeping domain models and API contracts synchronized across surfaces.",
-      "Dockerized development infrastructure supporting reproducible backend and geospatial database services.",
-    ],
-    owned: [
-      "Architected the multi-surface system spanning consumer mobile app, venue analytics dashboard, backend API, and shared packages.",
-      "Designed PostgreSQL and PostGIS geospatial schemas for location-based venue discovery.",
-      "Modeled venue analytics metrics around attendance patterns, dwell time, DJ impact, and pricing.",
-    ],
-    decisions: [
-      "Used PostgreSQL with PostGIS so geospatial discovery queries stay inside the relational database.",
-      "Shared TypeScript packages across mobile, web dashboard, and Fastify API to avoid contract drift.",
-      "Built Boogie as both a consumer product and a venue business intelligence platform from day one.",
-      "Kept the repository private while core product and analytics features remain in development.",
-    ],
-    interesting:
-      "Boogie bridges consumer mobile development, geospatial data engineering, and operational business intelligence in one TypeScript ecosystem.",
-    note: "Boogie is currently in active development in a private repository.",
-    status: "In development",
-    workMeta: "React Native · Expo · Fastify · Prisma · PostGIS · Docker",
-    imageAlt:
-      "Boogie platform architecture showing Expo mobile app, Fastify API, PostGIS database, and venue analytics dashboard",
-    visualTitle: "Product & BI architecture",
-    visualBadge: "In development",
-    visualLabels: [
-      "Mobile App (Expo)",
-      "Fastify + Prisma API",
-      "PostGIS Geo DB",
-      "Venue Analytics BI",
-    ],
-    visualFooter:
-      "Location-based discovery → PostGIS geospatial queries → attendance, dwell & pricing analytics",
-    media: {
-      kind: "system",
-      tone: "blue",
+      indexAspect: "aspect-[16/9]",
+      objectPosition: "object-top",
     },
   },
 ];
