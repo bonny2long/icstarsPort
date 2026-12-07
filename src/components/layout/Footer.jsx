@@ -44,11 +44,12 @@ export default function Footer() {
               {profile.name}
             </p>
             <h2 className="mt-5 max-w-2xl text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-              Engineering clear, reliable systems from complex work.
+              {profile.philosophy}
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600">
-              Software engineer focused on product systems, data and analytics,
-              backend workflows, and applied AI.
+              Software engineer focused on full-stack systems, data and
+              analytics, business intelligence, enterprise automation, and
+              applied AI.
             </p>
             <Link
               to="/about#contact"
@@ -109,7 +110,7 @@ export default function Footer() {
             © {new Date().getFullYear()} {profile.name}. All rights reserved.
           </p>
           <p>
-            {profile.location} · Software engineering · Data and analytics
+            {profile.location} · Software Engineering · Data & Analytics · BI · Automation
           </p>
         </div>
       </div>

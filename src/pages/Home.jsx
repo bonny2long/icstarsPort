@@ -19,9 +19,9 @@ import { engineeringProfile } from "../data/skills";
 
 const profileIcons = {
   "Software Engineering": <Code2 className="h-5 w-5 text-teal-200" />,
-  "Data & Analytics": <BarChart3 className="h-5 w-5 text-teal-200" />,
-  "AI-Enabled Systems": <BrainCircuit className="h-5 w-5 text-teal-200" />,
-  "Systems Engineering": <Database className="h-5 w-5 text-teal-200" />,
+  "Data & Business Intelligence": <BarChart3 className="h-5 w-5 text-teal-200" />,
+  "Automation & Applied AI": <BrainCircuit className="h-5 w-5 text-teal-200" />,
+  "Systems Architecture": <Database className="h-5 w-5 text-teal-200" />,
 };
 
 const proofPoints = [
@@ -133,8 +133,8 @@ export default function Home() {
                 Current profile
               </p>
               <p className="mt-4 max-w-xl text-2xl font-semibold tracking-tight text-white">
-                Software engineering depth with a growing enterprise data and
-                analytics focus.
+                Software engineering depth connected to enterprise data,
+                business intelligence, and automation.
               </p>
 
               <div className="mt-7 grid gap-3 sm:grid-cols-2">
@@ -220,14 +220,14 @@ export default function Home() {
           <div>
             <SectionIntro
               eyebrow="Current Chapter"
-              title="Building at the intersection of software and data."
-              subtitle="In 2026 I joined Aon's Construction & Infrastructure practice as a Data & Analytics Apprentice. The role adds enterprise analytics, reporting, and data-platform development to the full-stack and AI systems work I built through i.c.stars and independent products."
+              title="Building at the intersection of software, data, and operations."
+              subtitle="Within Aon's Construction & Infrastructure Data & Analytics team, I contribute to Power BI reporting and SharePoint and Power Platform automation while building enterprise data skills alongside my full-stack engineering background."
             />
             <p className="mt-6 max-w-2xl text-base leading-7 text-slate-600">
-              Employer-supported coursework at Harold Washington College adds a
-              structured academic track alongside on-the-job learning. I describe
-              this chapter as development and training—real outcomes will be added
-              only as they are documented.
+              Employer-supported coursework at Harold Washington College and
+              current Databricks training add a structured learning track. Work
+              still in development is presented as such; completed outcomes will
+              be added only when they are documented.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button to="/experience">View experience</Button>
@@ -262,9 +262,9 @@ export default function Home() {
           <SectionIntro
             eyebrow="About"
             eyebrowClassName="text-teal-200"
-            title="Industrial discipline, client-facing growth, and a software builder's mindset."
+            title={profile.philosophy}
             titleClassName="text-white"
-            subtitle="My electrical, industrial, and construction background shaped how I think about safety, diagnostics, planning, documentation, and reliability under real constraints."
+            subtitle="My electrical and construction background shaped how I approach safety, diagnostics, planning, documentation, and reliability under real constraints."
             subtitleClassName="text-slate-300"
           />
           <Button

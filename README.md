@@ -1,18 +1,19 @@
-# Bonny Makaniankhondo — Portfolio V2.1
+# Bonny Makaniankhondo — Portfolio
 
-A React portfolio presenting my current work across software engineering, data and analytics, and AI-enabled systems.
+A React portfolio presenting my work across full-stack software engineering, systems architecture, data and analytics, business intelligence, enterprise automation, and applied AI.
 
 ## Current Profile
 
-I am a Software Engineer and Data & Analytics Apprentice at Aon within its Construction & Infrastructure practice in Chicago. The portfolio connects current enterprise analytics development with my background in full-stack products, backend systems, client-facing delivery, and applied AI workflows.
+I am a Software Engineer and Data & Analytics Apprentice at Aon within its Construction & Infrastructure team in Chicago. The portfolio connects current Power BI and Power Platform work with full-stack products, hardware-integrated software, mobile applications, and applied AI workflows.
 
 ## Featured Work
 
 - **Time Ledger** — a live multi-workspace SaaS product for time tracking, teams, clients, projects, reporting, and billing workflows
-- **Personal Media Infrastructure Platform** — a locally proven four-service system with BM Radio as its listener-facing product layer and conservative intake, organization, and cleanup boundaries underneath
-- **United Airlines Customer Insights** — a client/RFP analytics and AI-supported insight solution delivered through i.c.stars
-- **ICAA Headquarters / SyncUp** — a role-aware community operations platform for members, projects, bookings, collaboration, and administration
-- **Resume Agent** and **Chef BonBon** — additional applied-AI and product engineering work
+- **Chef BonBon** — a live mobile-first AI recipe PWA built with React, Express, the OpenAI API, and Supabase PostgreSQL
+- **Personal Media & NAS Automation Platform** — a locally validated four-service ecosystem with BM Radio as its listener-facing layer and physical TrueNAS deployment planned
+- **United Airlines D.A.S.H.** — an AI-enabled customer analytics platform delivered as technical lead through a competitive i.c.stars RFP
+- **NanoDash** — a Windows desktop systems and hardware-integration application for second-generation iPod nano devices
+- **Boogie**, **ICAA Headquarters / SyncUp**, and **Resume Agent** — mobile analytics, community operations, and AI document-workflow systems
 
 ## Stack
 
@@ -68,5 +69,5 @@ There is currently no automated unit-test script in `package.json`.
 
 - Portfolio: [bonnymak.tech](https://bonnymak.tech)
 - Time Ledger: [timeledger.me](https://timeledger.me)
-- LinkedIn: [Bonny Makaniankhondo](https://www.linkedin.com/in/bonny-makaniankhondo-bb95a3321/)
+- LinkedIn: [Bonny Makaniankhondo](https://www.linkedin.com/in/bonnymak/)
 - GitHub: [bonny2long](https://github.com/bonny2long)

@@ -6,6 +6,7 @@ import Card from "../components/ui/Card";
 import SectionIntro from "../components/ui/SectionIntro";
 import { education, professionalDevelopment } from "../data/education";
 import { experience, priorExperience } from "../data/experience";
+import { skillGroups } from "../data/skills";
 
 function ExperienceEntry({ entry, headingAs = "h2", index }) {
   return (
@@ -109,6 +110,46 @@ export default function Experience() {
       </Section>
 
       <Section>
+        <div className="grid gap-10 lg:grid-cols-[minmax(220px,0.55fr)_minmax(0,1.45fr)]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+              Technical capabilities
+            </p>
+            <h2 className="mt-5 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+              Tools organized around the systems they support.
+            </h2>
+            <p className="mt-5 text-base leading-7 text-slate-600">
+              A practical stack spanning application engineering, enterprise
+              analytics, automation, AI, databases, and infrastructure.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {skillGroups.map((group) => (
+              <article
+                key={group.title}
+                className="border-t border-slate-300 px-1 py-5"
+              >
+                <h3 className="text-lg font-semibold text-slate-950">
+                  {group.title}
+                </h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-700"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="subtle">
         <div className="grid gap-10 lg:grid-cols-[minmax(220px,0.65fr)_minmax(0,1.35fr)]">
           <div>
             <div className="flex items-center gap-3">
@@ -134,7 +175,7 @@ export default function Experience() {
         </div>
       </Section>
 
-      <Section tone="subtle">
+      <Section>
         <div className="flex items-center gap-3">
           <GraduationCap className="h-5 w-5 text-teal-700" />
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">

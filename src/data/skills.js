@@ -1,38 +1,50 @@
 export const engineeringProfile = [
   {
     title: "Software Engineering",
-    body: "Full-stack products, APIs, authentication, relational systems, and production workflows.",
+    body: "Full-stack web, mobile, and desktop applications, APIs, authentication, and relational data.",
   },
   {
-    title: "Data & Analytics",
-    body: "Python, SQL, Power BI, Excel, enterprise analytics development, and current Databricks training.",
+    title: "Data & Business Intelligence",
+    body: "Python, SQL, Power BI, Excel, reporting workflows, and current Databricks training.",
   },
   {
-    title: "AI-Enabled Systems",
-    body: "LLM integrations, RAG, semantic search, structured outputs, and workflow automation.",
+    title: "Automation & Applied AI",
+    body: "SharePoint, Power Apps, Power Automate, LLM APIs, RAG, and semantic search.",
   },
   {
-    title: "Systems Engineering",
-    body: "Multi-service architecture, ownership boundaries, fail-closed behavior, testing, and maintainable design.",
+    title: "Systems Architecture",
+    body: "Service boundaries, binary parsing, data integrity, security, and automated testing.",
   },
 ];
 
 export const skillGroups = [
   {
-    title: "Data & Analytics",
-    skills: ["Python", "SQL", "Power BI", "Excel", "Databricks — current training"],
+    title: "Languages",
+    skills: ["Python", "TypeScript", "JavaScript", "SQL"],
   },
   {
-    title: "Backend / Data Engineering",
-    skills: ["PostgreSQL", "FastAPI", "SQLAlchemy", "Alembic", "Node.js", "Express", "REST APIs", "Docker"],
+    title: "Frontend & Mobile",
+    skills: ["React", "React Native", "Expo", "Vite", "Tailwind CSS", "Recharts", "TanStack Query"],
   },
   {
-    title: "Frontend / Product",
-    skills: ["TypeScript", "JavaScript", "React", "Vite", "Tailwind CSS", "React Router", "TanStack Query", "Recharts"],
+    title: "Backend & APIs",
+    skills: ["FastAPI", "Node.js", "Express", "Fastify", "REST APIs"],
   },
   {
-    title: "AI-Enabled Systems",
-    skills: ["LLM API integration", "RAG", "Embeddings", "Semantic search", "pgvector", "Structured AI workflows"],
+    title: "Databases & Data Architecture",
+    skills: ["PostgreSQL", "PostGIS", "SQLite", "Supabase", "Prisma", "SQLAlchemy", "Alembic"],
+  },
+  {
+    title: "Enterprise Technology",
+    skills: ["Power BI", "Excel", "SharePoint", "Power Apps", "Power Automate", "Databricks (current training)"],
+  },
+  {
+    title: "Applied AI",
+    skills: ["Anthropic API", "OpenAI API", "RAG", "Embeddings", "Semantic search", "Structured outputs", "pgvector"],
+  },
+  {
+    title: "Systems & Infrastructure",
+    skills: ["Docker", "GitHub Actions", "Railway", "Netlify", "Automated testing", "Binary parsing", "Filesystem automation", "Data integrity verification"],
   },
 ];
 
