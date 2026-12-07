@@ -242,8 +242,8 @@ export default function NasCaseStudy({ project }) {
           Status
         </p>
         <h2 className="mt-4 max-w-4xl text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-          Locally validated with 21 real media files. Physical TrueNAS
-          deployment is planned rather than completed.
+          Final local software acceptance complete. Physical TrueNAS deployment
+          is intentionally deferred.
         </h2>
         <p className="mt-5 max-w-4xl text-base leading-7 text-slate-300">
           Cleaner destructive actions remain disabled. That constraint, along

@@ -7,27 +7,25 @@ export const experience = [
     dates: "Aug 2026 – Present",
     current: true,
     summary:
-      "Combining enterprise data and analytics work with prior construction industry experience and employer-supported college coursework.",
+      "A structured apprenticeship combining enterprise work, technical development, and employer-supported college coursework.",
     bullets: [
-      "Contribute to Power BI dashboards and reporting workflows supporting Construction & Infrastructure business operations and data visibility.",
-      "Design enterprise workflow automation solutions using SharePoint, Power Apps, and Power Automate, working to connect warehouse-sourced project records with assignment notifications, structured status updates, and Power BI reporting.",
-      "Collaborate with analytics professionals and business stakeholders to translate business requirements into practical technical solutions.",
-      "Develop enterprise data capabilities through Databricks training, SQL, Python, Excel, and apprenticeship coursework, applying prior construction industry knowledge to operational context.",
+      "Embedded within Aon's Construction & Infrastructure Data & Analytics function.",
+      "Developing skills across data workflows, SQL, Python, Excel, Power BI, and current Databricks training.",
+      "Learning how analytics supports construction and infrastructure business needs in a cross-functional enterprise environment.",
     ],
   },
   {
     company: "i.c.stars",
-    role: "Full Stack Engineering Intern / Technical Lead",
+    role: "Full Stack Engineering Intern",
     practice: "Technology, Business & Leadership Development",
     location: "Chicago, IL",
     dates: "Aug 2025 – Dec 2025",
     summary:
-      "A completed client-facing engineering program centered on technical leadership, full-stack delivery, stakeholder communication, and business execution.",
+      "A completed client-facing engineering program centered on delivery, communication, leadership, and full-stack product work.",
     bullets: [
-      "Served as technical lead on a team that won a competitive United Airlines RFP, delivering an AI-enabled customer insights platform for executive and analyst use cases.",
-      "Translated stakeholder requirements into KPI layouts, reporting workflows, and role-aware data access.",
-      "Developed an AI-enabled insight layer using the Anthropic Claude API to interpret customer feedback and generate structured insights and recommendations.",
-      "Supported technical coordination, documentation, debugging, demonstrations, and client presentations.",
+      "Co-delivered a United Airlines customer-insights dashboard selected in a competitive RFP.",
+      "Translated requirements into KPI layouts, data-visibility rules, AI-supported insight workflows, and role-aware access.",
+      "Contributed engineering, debugging, documentation, demos, delivery planning, and client presentation support.",
     ],
   },
 ];
@@ -39,7 +37,7 @@ export const priorExperience = [
     location: "South Bend, IN",
     dates: "2018 – 2023",
     summary:
-      "Field construction work grounded my engineering philosophy in practical problem-solving, technical precision, planning, documentation, and safety under real constraints.",
+      "Industrial work shaped a safety-first approach to planning, documentation, precision, and reliable execution under field constraints.",
   },
   {
     company: "Alexander Dennis Inc.",
@@ -47,7 +45,7 @@ export const priorExperience = [
     location: "Nappanee, IN",
     dates: "2016 – 2018",
     summary:
-      "Electrical assembly and fault diagnostics built the systems thinking, root-cause troubleshooting, and quality control habits I bring to software architecture.",
+      "Electrical assembly and troubleshooting strengthened systems thinking, diagnostics, quality control, and practical reliability.",
   },
 ];
 

@@ -10,10 +10,9 @@ const flagshipOrder = [
   "chefbonbon",
   "nas-media-platform",
   "united-airlines-customer-insights",
-  "nanodash",
 ];
 
-const moreWorkOrder = ["boogie", "syncup", "resume-agent"];
+const moreWorkOrder = ["syncup", "resume-agent"];
 
 const getOrderedProjects = (slugs) =>
   slugs
@@ -115,12 +114,12 @@ export default function Work() {
             title="Products and systems built around real operations."
             titleAs="h1"
             titleClassName="!text-4xl sm:!text-5xl lg:!text-6xl"
-            subtitle="Five flagship case studies show how I approach architecture, hardware and systems workflows, product decisions, and evidence. Additional builds follow with intentionally lighter visual weight."
+            subtitle="Four flagship case studies show how I approach architecture, workflows, product decisions, and evidence. Additional builds follow with intentionally lighter visual weight."
           />
           <p className="border-l border-slate-300 pl-5 text-sm leading-6 text-slate-600">
-            From live SaaS and consumer products to legacy hardware integration,
-            private media infrastructure, and client analytics delivered under
-            real constraints.
+            From live business and consumer products to private media
+            infrastructure and client analytics delivered under real
+            constraints.
           </p>
         </div>
       </Section>
@@ -133,7 +132,7 @@ export default function Work() {
             subtitle="Each project has a distinct visual role because each system solves a different kind of problem."
           />
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-            {String(flagshipProjects.length).padStart(2, "0")} case studies
+            04 case studies
           </p>
         </div>
 
@@ -153,7 +152,7 @@ export default function Work() {
           <SectionIntro
             eyebrow="More work"
             title="Additional systems and focused builds."
-            subtitle="Mobile analytics, community operations, and AI workflow projects with intentionally lighter visual weight than the flagship set."
+            subtitle="Community operations and AI workflow projects with intentionally lighter visual weight than the current flagship set."
           />
           <div>
             {moreWork.map((project) => (

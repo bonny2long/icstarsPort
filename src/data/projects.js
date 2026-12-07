@@ -120,20 +120,20 @@ export const projects = [
   {
     slug: "nas-media-platform",
     eyebrow: "Multi-service systems engineering",
-    title: "Personal Media & NAS Automation Platform",
-    shortTitle: "Personal Media & NAS Platform",
+    title: "Personal Media Infrastructure Platform",
+    shortTitle: "Personal Media Infrastructure",
     summary:
-      "A coordinated four-application automation ecosystem—Intake Watcher, Archive Assistant, Cleaner, and BM Radio—that moves digital media from stable detection through human-reviewed organization into private listener-facing libraries.",
+      "Designed and built a four-service personal media infrastructure platform that moves digital media from safe intake through human-reviewed organization into private listener-facing libraries.",
     secondary:
-      "Locally validated with 21 real media files and zero SHA-256 mismatches; physical TrueNAS deployment is planned rather than completed.",
+      "Final local software acceptance complete. Physical TrueNAS deployment is intentionally deferred.",
     productSummary:
-      "BM Radio provides music and audiobook playback, while Intake Watcher, Archive Assistant, and Cleaner independently manage stable intake, classification, and evidence-based cleanup.",
+      "BM Radio provides the music and audiobook experience, while Intake Watcher, Archive Assistant, and Cleaner independently manage stability, archive organization, and evidence-driven cleanup.",
     highlights: [
-      "Four independent services with explicit ownership boundaries across Python, PostgreSQL, and SQLite.",
-      "21-file real-media local acceptance test completed with zero SHA-256 mismatches.",
-      "Human-in-the-loop workflows, fail-closed safety mechanisms, automated regression testing, and manifest generation.",
+      "Four independently owned services with final local workflow acceptance.",
+      "21-file real-media canary completed with zero SHA-256 mismatches.",
+      "Clear write boundaries, human-approved final moves, quarantine evidence, and production-gated empty-folder cleanup.",
       "BM Radio indexed 275 physical tracks as 261 logical recordings using PostgreSQL.",
-      "Physical TrueNAS deployment is planned rather than completed; Cleaner remains report-only for files with gated empty-folder execution.",
+      "September production work corrected suite navigation, shipped multi-disc audiobook chapter ordering, completed the quarantine lifecycle and gated empty-folder execution, and synchronized current-state documentation with NAS runbook v12.",
     ],
     problem:
       "A long-term personal media archive needs more than storage. It needs safe intake, classification, human review, final-library organization, listener-facing access, auditability, and conservative leftover handling without accidental deletion.",
@@ -196,7 +196,7 @@ export const projects = [
       "Archive Assistant final moves require human approval and retain evidence for later review.",
       "Quarantine actions append disposition records so restore, discard, and recovery decisions remain auditable.",
       "Playback remains outside the cleanup path and uses read-only access to final media.",
-      "Local acceptance is stated separately from planned physical TrueNAS deployment.",
+      "Local acceptance is stated separately from deferred physical TrueNAS deployment.",
     ],
     proof: [
       {
@@ -238,8 +238,8 @@ export const projects = [
       "This platform demonstrates systems engineering beyond a single application: service boundaries, data ownership, conservative automation, multiple intentional database choices, real-media verification, testing, and recovery discipline.",
     note:
       "Cleaner never deletes files. Its only executable cleanup is reviewed empty-folder removal behind four production gates. Playback remains isolated from cleanup, and BM Radio cannot mutate archive media.",
-    status: "Locally validated · NAS planned",
-    workMeta: "4 services · 21 / 21 files · 0 SHA-256 mismatches",
+    status: "Local acceptance passed",
+    workMeta: "4 services · 21 / 21 files · 0 hash mismatches",
     imageAlt:
       "BM Radio listener interface representing the product layer of the personal media infrastructure platform",
     visualLabels: ["Intake Watcher", "Archive Assistant", "BM Radio", "Cleaner"],
@@ -281,15 +281,15 @@ export const projects = [
     title: "ICAA Headquarters / SyncUp",
     shortTitle: "ICAA Headquarters",
     summary:
-      "A full-stack ICAA community operations platform connecting member directories, collaboration and project management, mentorship, messaging, opportunity sharing, evidence-based skill tracking, invitation-based onboarding, and administration.",
+      "A full-stack ICAA community operations platform connecting collaboration, mentorship, chat, member discovery, opportunities, project portfolios, newsletters, evidence-based skill tracking, and administration.",
     secondary:
-      "In active development with React, Node.js, Express, Supabase PostgreSQL, Supabase Auth, role-based access control, and CI quality gates.",
+      "A September production-stability pass added CI quality gates, security upgrades, consolidated analytics queries, safer transaction handling, and mentorship scheduling that rejects expired time slots.",
     highlights: [
-      "Ten role-aware platform areas spanning administration, collaboration, messaging (SyncChat), member directories, opportunity sharing, mentorship, project management, newsletters, and evidence-based skill tracking.",
-      "Invitation-based onboarding and Mentorship Bridge scheduling with server-side validation that rejects expired time slots.",
-      "Supabase Auth, Supabase PostgreSQL, and role-based access control separating interns, residents, alumni, mentors, and administrators.",
+      "Ten role-aware platform areas spanning administration, collaboration, SyncChat, member discovery, newsletters, opportunities, mentorship, project portfolios, the Intern Lobby, and skill tracking.",
+      "Mentorship Bridge supports availability, session requests, and rescheduling through shared date/time controls with server-side rejection of expired bookings.",
+      "Supabase authentication and PostgreSQL-backed workflows support protected community, project, lifecycle, and governance operations.",
       "Production hardening upgraded the React, Vite, React Router, Express, charting, rate-limit, upload, email, and PDF foundations while closing dependency vulnerabilities.",
-      "GitHub Actions gates releases with client lint/build, server tests, and PostgreSQL SQL validation.",
+      "GitHub Actions now gates releases with client lint/build, server tests, and PostgreSQL SQL validation; consolidated analytics queries and deferred requests reduce dashboard overhead.",
     ],
     problem:
       "Strong communities can still struggle when the systems around them are scattered. ICAA Headquarters is designed to centralize member visibility, collaboration, mentorship, projects, bookings, communication, and operational workflows so the community has a stronger digital home.",
@@ -322,8 +322,8 @@ export const projects = [
     ],
     interesting:
       "SyncUp demonstrates both product breadth and operational depth: ten connected community surfaces, role and lifecycle semantics, mentorship domain rules, evidence-based skill data, production performance work, security maintenance, and automated release checks.",
-    status: "In development",
-    workMeta: "React · Node.js · Express · Supabase · RBAC",
+    status: "Production-hardened active build",
+    workMeta: "React 19 · Vite 8 · Express 5 · Supabase",
     image: syncUpDashboardImage,
     imageAlt: "ICAA Headquarters dashboard interface",
     media: {
@@ -359,18 +359,19 @@ export const projects = [
   },
   {
     slug: "united-airlines-customer-insights",
-    eyebrow: "Completed client-facing RFP project",
-    title: "United Airlines D.A.S.H.",
-    shortTitle: "United Airlines D.A.S.H.",
+    eyebrow: "i.c.stars client / RFP delivery",
+    title: "United Airlines Customer Insights",
+    shortTitle: "United Customer Insights",
     summary:
-      "An AI-enabled customer analytics platform developed through i.c.stars as technical lead on the team selected in a competitive United Airlines RFP—supporting executive and analyst visibility into customer sentiment and operational feedback.",
+      "A full-stack analytics platform built during i.c.stars for United Airlines to help executives and analysts understand customer feedback, sentiment, and operational insights.",
     secondary:
-      "Completed client-facing internship project pairing KPI dashboards, customer sentiment analysis, Anthropic Claude API insights, role-based access, and stakeholder communication.",
+      "Built under real client constraints with a KPI-driven interface, AI insight layer, role-aware access, and presentation-ready reporting flows.",
     highlights: [
-      "Served as technical lead on the team selected by United Airlines in a competitive i.c.stars RFP.",
-      "AI-enabled insight layer using the Anthropic Claude API to analyze customer sentiment and generate structured recommendations.",
-      "Executive and analyst business intelligence dashboards with KPI layouts and role-based access control.",
-      "Translated stakeholder requirements into reporting workflows and delivered client demonstrations under deadline.",
+      "Winning customer insights dashboard selected by United Airlines in a competitive RFP.",
+      "AI-powered insight layer using Anthropic Claude to generate structured recommendations from customer feedback.",
+      "KPI-driven dashboard experience for executive and analyst decision-making.",
+      "Role-based access control for persona-specific data access.",
+      "Built under client-facing deadlines with debugging, documentation, demos, and presentation support.",
     ],
     problem:
       "United needed a faster way for executives and analysts to understand customer feedback, sentiment trends, hub-level issues, and operational patterns without relying only on scattered reports and manual interpretation.",
@@ -385,10 +386,11 @@ export const projects = [
       "Power BI used for visual reporting support during the client project.",
     ],
     owned: [
-      "Served as technical lead coordinating engineering tasks, architecture decisions, and cross-functional delivery.",
-      "Built responsive KPI and dashboard sections in React and shaped how AI-powered sentiment insights surfaced in the UI.",
-      "Translated stakeholder requirements into dashboard layouts, role-aware access rules, and reporting workflows.",
-      "Contributed debugging, documentation, demonstrations, and client presentation support.",
+      "Built responsive KPI and dashboard sections in React.",
+      "Helped shape how AI-powered insights surfaced in the interface.",
+      "Translated stakeholder needs into dashboard requirements, layouts, and reporting flows.",
+      "Contributed debugging, documentation, demos, delivery planning, and presentation support.",
+      "Worked under deadline pressure with a cross-functional team.",
     ],
     decisions: [
       "Design for executive clarity before adding more interface complexity.",
@@ -398,9 +400,9 @@ export const projects = [
     ],
     interesting:
       "This is one of the strongest proof points because it combines frontend architecture, product thinking, AI-supported workflows, business translation, and client-facing delivery pressure in one project.",
-    note: "Completed client-facing internship project selected in a competitive United Airlines RFP through i.c.stars.",
-    status: "Completed client-facing project",
-    workMeta: "Technical Lead · React · Anthropic Claude · BI · RBAC",
+    note: "Winning solution delivered as part of a real client engagement with United Airlines through i.c.stars.",
+    status: "Winning client delivery",
+    workMeta: "React · AI insights · KPI dashboards · Winning RFP",
     image: unitedImage,
     imageAlt: "United Airlines customer analytics dashboard interface",
     media: {
@@ -578,127 +580,5 @@ export const projects = [
     ],
     liveHref: "https://chefbonbon.com/",
     githubHref: "https://github.com/bonny2long/ChefBonBon",
-  },
-  {
-    slug: "nanodash",
-    eyebrow: "Systems & hardware integration",
-    title: "NanoDash",
-    shortTitle: "NanoDash",
-    summary:
-      "A local Windows desktop application for managing music, playlists, and artwork on a second-generation iPod nano without relying on iTunes—engineered around proprietary binary database parsing, byte-exact round-trip verification, and atomic device writes.",
-    secondary:
-      "Built and validated on physical second-generation iPod nano hardware with staged changes, backup verification, and rollback.",
-    highlights: [
-      "Proprietary binary iTunesDB parsing and serialization preserving undocumented binary fields verbatim.",
-      "Byte-exact round-trip verification before committing changes to device storage.",
-      "Staged changes, transactional write operations, and atomic database replacement with backup, verification, and rollback.",
-      "Music imports, FFmpeg media handling, playlist management, and artwork synchronization in a packaged Windows WebView2 app.",
-      "Validated directly on physical second-generation iPod nano hardware.",
-    ],
-    problem:
-      "Managing music on legacy hardware like a second-generation iPod nano without iTunes requires reading and writing proprietary binary database files where a single offset or field mismatch can corrupt track indexes or break playback on the device.",
-    systemTitle: "Systems architecture & stack",
-    systemText:
-      "NanoDash pairs a Python binary serialization engine and FFmpeg media pipeline with a packaged Windows desktop interface powered by WebView2.",
-    system: [
-      "Python binary parser and serializer built for proprietary iPod nano database formats.",
-      "Preservation of unknown and undocumented binary fields with deterministic byte-exact round-trip verification.",
-      "Transactional staging layer separating track import, playlist updates, and artwork preparation from device writes.",
-      "Atomic database replacement paired with pre-write backups, post-write verification, and rollback recovery.",
-      "Packaged Windows desktop application using WebView2 and FFmpeg for local hardware workflows.",
-    ],
-    owned: [
-      "Implemented proprietary binary database parsing, field preservation, and byte-exact serialization verification.",
-      "Designed staged transactional writes, atomic database replacement, backup creation, and rollback safeguards.",
-      "Built local music import, playlist management, and album artwork synchronization workflows.",
-      "Packaged the Windows desktop application and validated core workflows on physical second-generation iPod nano hardware.",
-    ],
-    decisions: [
-      "Preserved undocumented binary fields verbatim instead of discarding or overwriting unfamiliar record bytes.",
-      "Required byte-exact round-trip verification so serialized output matches parsed structure deterministically.",
-      "Chose staged changes and atomic replacement with automatic backup/rollback rather than mutating device databases in place.",
-      "Positioned the application as a hardware-safe systems boundary first, with WebView2 serving as a clean local desktop UI.",
-    ],
-    interesting:
-      "NanoDash is a systems engineering and hardware integration project rather than simply a music application: every user action depends on binary fidelity, transactional safety, and verified behavior on real physical hardware.",
-    note: "Built and validated on physical second-generation iPod nano hardware. The source repository is private.",
-    status: "Hardware-validated build",
-    workMeta: "Python · Windows · WebView2 · FFmpeg · Binary parsing",
-    imageAlt:
-      "NanoDash systems pipeline showing binary parser, field preservation, staged verification, and atomic hardware replacement",
-    visualTitle: "Binary hardware pipeline",
-    visualBadge: "Hardware validated",
-    visualLabels: [
-      "Binary Parser",
-      "Field Preservation",
-      "Staged Verification",
-      "Atomic Write & Rollback",
-    ],
-    visualFooter:
-      "Parse proprietary DB → preserve undocumented fields → byte-exact verify → atomic write",
-    media: {
-      kind: "system",
-      tone: "ink",
-    },
-  },
-  {
-    slug: "boogie",
-    eyebrow: "Mobile product & venue analytics",
-    title: "Boogie",
-    shortTitle: "Boogie",
-    summary:
-      "A nightlife discovery and venue analytics platform uniting a React Native/Expo consumer mobile app, a React venue analytics dashboard, a Fastify + Prisma API, shared TypeScript packages, and PostgreSQL with PostGIS.",
-    secondary:
-      "In development—combining location-based venue discovery for guests with attendance, dwell time, DJ impact, and pricing analytics for venues.",
-    highlights: [
-      "Consumer-facing mobile application built with React Native and Expo for location-based venue discovery.",
-      "Venue analytics dashboard built with React and TypeScript covering attendance, dwell time, DJ impact, and pricing.",
-      "Fastify backend API with Prisma ORM and shared TypeScript packages across mobile, web, and server.",
-      "PostgreSQL and PostGIS geospatial database containerized with Docker.",
-    ],
-    problem:
-      "Guests looking for nightlife rely on fragmented social feeds without live local context, while venues lack structured analytics connecting attendance patterns, dwell time, DJ bookings, and pricing decisions.",
-    systemTitle: "Platform architecture & stack",
-    systemText:
-      "Boogie connects a consumer mobile client and a venue BI dashboard through a Fastify API, shared TypeScript packages, and a PostgreSQL/PostGIS geospatial backend.",
-    system: [
-      "React Native and Expo mobile application for location-based nightlife discovery.",
-      "React and TypeScript venue analytics dashboard presenting attendance, dwell time, DJ impact, and pricing signals.",
-      "Fastify API and Prisma data layer backed by PostgreSQL and PostGIS geospatial indexing.",
-      "Shared TypeScript packages keeping domain models and API contracts synchronized across surfaces.",
-      "Dockerized development infrastructure supporting reproducible backend and geospatial database services.",
-    ],
-    owned: [
-      "Architected the multi-surface system spanning consumer mobile app, venue analytics dashboard, backend API, and shared packages.",
-      "Designed PostgreSQL and PostGIS geospatial schemas for location-based venue discovery.",
-      "Modeled venue analytics metrics around attendance patterns, dwell time, DJ impact, and pricing.",
-    ],
-    decisions: [
-      "Used PostgreSQL with PostGIS so geospatial discovery queries stay inside the relational database.",
-      "Shared TypeScript packages across mobile, web dashboard, and Fastify API to avoid contract drift.",
-      "Built Boogie as both a consumer product and a venue business intelligence platform from day one.",
-      "Kept the repository private while core product and analytics features remain in development.",
-    ],
-    interesting:
-      "Boogie bridges consumer mobile development, geospatial data engineering, and operational business intelligence in one TypeScript ecosystem.",
-    note: "Boogie is currently in active development in a private repository.",
-    status: "In development",
-    workMeta: "React Native · Expo · Fastify · Prisma · PostGIS · Docker",
-    imageAlt:
-      "Boogie platform architecture showing Expo mobile app, Fastify API, PostGIS database, and venue analytics dashboard",
-    visualTitle: "Product & BI architecture",
-    visualBadge: "In development",
-    visualLabels: [
-      "Mobile App (Expo)",
-      "Fastify + Prisma API",
-      "PostGIS Geo DB",
-      "Venue Analytics BI",
-    ],
-    visualFooter:
-      "Location-based discovery → PostGIS geospatial queries → attendance, dwell & pricing analytics",
-    media: {
-      kind: "system",
-      tone: "blue",
-    },
   },
 ];

@@ -6,11 +6,11 @@ export const education = [
     dates: "2026 – Present",
     current: true,
     details:
-      "Aon apprenticeship coursework covering business, networking, cybercrime and incident response, and information security systems analysis.",
+      "Business and general coursework with an IT track that includes topics such as Networking Essentials, Cybercrime and Incident Response, and Information Security Systems Analysis.",
   },
   {
     institution: "Ivy Tech Community College",
-    program: "Associate of Applied Science (A.A.S.) in Construction Management",
+    program: "A.A.S. in Construction Management",
     details:
       "Academic foundation in construction operations, planning, coordination, and infrastructure context.",
   },
