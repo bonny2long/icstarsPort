@@ -13,7 +13,7 @@ const flagshipOrder = [
   "nanodash",
 ];
 
-const moreWorkOrder = ["syncup", "resume-agent"];
+const moreWorkOrder = ["boogie", "syncup", "resume-agent"];
 
 const getOrderedProjects = (slugs) =>
   slugs
@@ -153,7 +153,7 @@ export default function Work() {
           <SectionIntro
             eyebrow="More work"
             title="Additional systems and focused builds."
-            subtitle="Community operations and AI workflow projects with intentionally lighter visual weight than the flagship set."
+            subtitle="Mobile analytics, community operations, and AI workflow projects with intentionally lighter visual weight than the flagship set."
           />
           <div>
             {moreWork.map((project) => (
