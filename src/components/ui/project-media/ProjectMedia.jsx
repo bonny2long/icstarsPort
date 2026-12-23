@@ -7,16 +7,11 @@ function SystemMap({ project }) {
   return (
     <div
       aria-label={project.imageAlt}
-      className="flex min-w-0 flex-col justify-between p-3 text-white sm:min-h-[20rem] sm:p-6"
+      className="min-w-0 p-3 text-white sm:p-6"
       role="img"
     >
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-teal-200 sm:justify-between">
-        <span>{project.visualTitle ?? "System map"}</span>
-        <span className="rounded-full border border-emerald-300/30 bg-emerald-300/10 px-2.5 py-1 text-emerald-200">
-          {project.visualBadge ?? project.status ?? "Architecture"}
-        </span>
-      </div>
-      <div className="my-6 grid grid-cols-2 gap-2 sm:gap-3">
+      <p className="text-xs font-semibold text-teal-200">{project.visualTitle}</p>
+      <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-3">
         {project.visualLabels?.map((label, index) => (
           <div
             key={label}
@@ -30,46 +25,36 @@ function SystemMap({ project }) {
           </div>
         ))}
       </div>
-      <p className="border-t border-white/10 pt-4 text-xs leading-5 text-slate-400">
-        {project.visualFooter ?? project.workMeta}
-      </p>
     </div>
   );
 }
 
 export default function ProjectMedia({ project, variant = "hero" }) {
   const media = project.media ?? {};
-  const isIndex = variant === "index";
-  const canvasClassName = isIndex
-    ? "rounded-[1.25rem] p-3 sm:p-5"
-    : "rounded-[1.5rem] p-3 sm:p-5 lg:p-7";
+  const isCard = variant === "card";
+  const compact = variant !== "hero";
+  const cardCanvas = "grid aspect-[16/10] place-items-center rounded-[1.25rem] p-3 sm:p-4";
+  const canvasClassName = isCard
+    ? cardCanvas
+    : compact
+      ? "rounded-[1.25rem] p-3 sm:p-5"
+      : "rounded-[1.5rem] p-3 sm:p-5 lg:p-7";
+  const mobileCanvasClassName = isCard
+    ? cardCanvas
+    : compact
+      ? "rounded-[1.25rem] px-3 py-5 sm:px-5"
+      : "rounded-[1.5rem] px-5 py-8 sm:px-8 sm:py-10";
 
-  if (media.kind === "mobile-stack") {
+  if (media.kind === "mobile-stack" || media.kind === "mobile-showcase") {
     return (
-      <ProductCanvas
-        className={
-          isIndex
-            ? "rounded-[1.25rem] px-3 py-5 sm:px-5"
-            : "rounded-[1.5rem] px-5 py-8 sm:px-8 sm:py-10"
-        }
-        tone="violet"
-      >
-        <MobileProductStack compact={isIndex} images={media.images} />
-      </ProductCanvas>
-    );
-  }
-
-  if (media.kind === "mobile-showcase") {
-    return (
-      <ProductCanvas
-        className={
-          isIndex
-            ? "rounded-[1.25rem] px-3 py-5 sm:px-5"
-            : "rounded-[1.5rem] px-5 py-8 sm:px-8 sm:py-10"
-        }
-        tone={media.tone}
-      >
-        <MobileAppShowcase compact={isIndex} screens={media.screens} />
+      <ProductCanvas className={mobileCanvasClassName} tone={media.tone}>
+        <div className={isCard ? "w-full max-w-[75%]" : "min-w-0"}>
+          {media.kind === "mobile-stack" ? (
+            <MobileProductStack compact={compact} images={media.images} />
+          ) : (
+            <MobileAppShowcase compact={compact} screens={media.screens} />
+          )}
+        </div>
       </ProductCanvas>
     );
   }
@@ -79,10 +64,11 @@ export default function ProjectMedia({ project, variant = "hero" }) {
       {project.image ? (
         <ProductScreenshot
           alt={project.imageAlt}
-          frameClassName={isIndex ? media.indexAspect : ""}
+          className={isCard ? "w-full" : ""}
+          frameClassName={isCard ? "aspect-video" : compact ? media.indexAspect : ""}
           image={project.image}
           imageClassName={
-            isIndex
+            compact
               ? "h-full w-full object-cover " + (media.objectPosition ?? "object-top")
               : "h-auto w-full"
           }

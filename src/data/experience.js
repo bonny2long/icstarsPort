@@ -6,13 +6,11 @@ export const experience = [
     location: "Chicago, IL",
     dates: "Aug 2026 – Present",
     current: true,
-    summary:
-      "Combining enterprise data and analytics work with prior construction industry experience and employer-supported college coursework.",
     bullets: [
-      "Contribute to Power BI dashboards and reporting workflows supporting Construction & Infrastructure business operations and data visibility.",
-      "Contribute to enterprise workflow automation using SharePoint, Power Apps, and Power Automate, connecting warehouse-sourced project records with assignment notifications, structured status updates, and Power BI reporting.",
-      "Collaborate with analytics professionals and business stakeholders to translate business requirements into practical technical solutions.",
-      "Develop enterprise data capabilities through Databricks training, SQL, Python, Excel, and apprenticeship coursework while applying prior construction industry knowledge to operational requirements.",
+      "Contribute to Power BI dashboards and operational reporting for Construction & Infrastructure.",
+      "Connect warehouse project records to assignment notifications and status updates with SharePoint, Power Apps, and Power Automate.",
+      "Translate business requirements with analytics teams and stakeholders, drawing on prior construction experience.",
+      "Train in Databricks, SQL, Python, and Excel alongside employer-supported college coursework.",
     ],
   },
   {
@@ -21,13 +19,11 @@ export const experience = [
     practice: "Technology, Business & Leadership Development",
     location: "Chicago, IL",
     dates: "Aug 2025 – Dec 2025",
-    summary:
-      "A completed client-facing engineering program centered on technical leadership, full-stack delivery, stakeholder communication, and business execution.",
     bullets: [
-      "Served as technical lead on a team that won a competitive United Airlines RFP and delivered an AI-enabled customer insights platform for executive and analyst use cases.",
-      "Translated stakeholder requirements into KPI layouts, reporting workflows, and role-aware data access.",
-      "Developed an AI-enabled insight layer using the Anthropic Claude API to interpret customer feedback and generate structured insights and recommendations.",
-      "Supported technical coordination, documentation, debugging, demonstrations, and client presentations.",
+      "Led engineering on the team that won a competitive United Airlines RFP and delivered a customer insights platform.",
+      "Translated stakeholder requirements into KPI dashboards, reporting flows, and role-aware access for executives and analysts.",
+      "Built a Claude API workflow that turns customer feedback into structured insights and recommendations.",
+      "Coordinated engineering and supported documentation, debugging, demos, and client presentations.",
     ],
   },
 ];
@@ -39,7 +35,7 @@ export const priorExperience = [
     location: "South Bend, IN",
     dates: "2018 – 2023",
     summary:
-      "Field construction work grounded my engineering approach in practical problem-solving, technical precision, planning, documentation, and safety under real constraints.",
+      "Planned and documented field construction work with attention to precision and safety.",
   },
   {
     company: "Alexander Dennis Inc.",
@@ -47,7 +43,7 @@ export const priorExperience = [
     location: "Nappanee, IN",
     dates: "2016 – 2018",
     summary:
-      "Electrical assembly and fault diagnostics built the systems thinking, root-cause troubleshooting, and quality-control habits I bring to software architecture.",
+      "Assembled electrical systems, diagnosed faults, and applied root-cause troubleshooting and quality control.",
   },
 ];
 

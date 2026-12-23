@@ -27,7 +27,7 @@ const professionalLinks = [
     external: true,
   },
   {
-    label: "Resume",
+    label: "Résumé",
     href: profile.resumeHref,
     external: false,
     download: true,
@@ -43,19 +43,14 @@ export default function Footer() {
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-teal-700">
               {profile.name}
             </p>
-            <h2 className="mt-5 max-w-2xl text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-              {profile.philosophy}
-            </h2>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600">
-              Software engineer focused on full-stack systems, data and
-              analytics, business intelligence, enterprise automation, and
-              applied AI.
+            <p className="mt-3 text-lg font-semibold tracking-tight text-slate-950 sm:text-xl">
+              {profile.headline}
             </p>
             <Link
               to="/about#contact"
               className="mt-7 inline-flex items-center gap-2 rounded-full border border-teal-700 bg-teal-700 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-teal-950/10 transition hover:-translate-y-0.5 hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2"
             >
-              Start a conversation
+              Get in touch
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -105,12 +100,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-slate-200 pt-6 text-xs font-medium text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 border-t border-slate-200 pt-5 text-xs font-medium text-slate-600">
           <p>
-            © {new Date().getFullYear()} {profile.name}. All rights reserved.
-          </p>
-          <p>
-            {profile.location} · Software Engineering · Data & Analytics · BI · Automation
+            © {new Date().getFullYear()} {profile.name}
           </p>
         </div>
       </div>

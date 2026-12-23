@@ -1,19 +1,19 @@
 export const engineeringProfile = [
   {
-    title: "Software Engineering",
-    body: "Full-stack web, mobile, and desktop applications, APIs, authentication, and relational data.",
+    title: "Product design",
+    body: "I design interfaces around the decisions people make and the work they repeat.",
   },
   {
-    title: "Data & Business Intelligence",
-    body: "Python, SQL, Power BI, Excel, reporting workflows, and current Databricks training.",
+    title: "Full-stack systems",
+    body: "I build web, mobile, and desktop products with APIs, databases, and tested service boundaries.",
   },
   {
-    title: "Automation & Applied AI",
-    body: "SharePoint, Power Apps, Power Automate, LLM APIs, RAG, and semantic search.",
+    title: "Data & automation",
+    body: "I turn operational data into reporting and automate handoffs with the Power Platform.",
   },
   {
-    title: "Systems Architecture",
-    body: "Service boundaries, binary parsing, data integrity, security, and automated testing.",
+    title: "Applied AI",
+    body: "I use structured generation, retrieval, and semantic search in workflows people can review.",
   },
 ];
 
@@ -45,40 +45,6 @@ export const skillGroups = [
   {
     title: "Systems & Infrastructure",
     skills: ["Docker", "GitHub Actions", "Railway", "Netlify", "Automated testing", "Binary parsing", "Filesystem automation", "Data integrity verification"],
-  },
-];
-
-export const buildPrinciples = [
-  {
-    title: "Start with the real problem",
-    body: "Understand what is broken, who feels the friction, and what the system must support before adding features.",
-  },
-  {
-    title: "Map the data flow",
-    body: "Think through entities, relationships, state, permissions, and API responsibilities early so the product can grow cleanly.",
-  },
-  {
-    title: "Build for clarity",
-    body: "Prefer understandable systems over clever ones. Clear structure improves maintenance, debugging, and collaboration.",
-  },
-  {
-    title: "Let the interface serve the workflow",
-    body: "Once responsibilities and data flow are sound, make the UI clarify the work and reduce unnecessary friction.",
-  },
-];
-
-export const aboutSignals = [
-  {
-    title: "Safety mindset",
-    body: "Industrial work taught me to protect what matters, plan changes, and avoid treating reliability as an afterthought.",
-  },
-  {
-    title: "Diagnostic thinking",
-    body: "Electrical troubleshooting sharpened how I isolate problems, test assumptions, and trace behavior through a system.",
-  },
-  {
-    title: "Maintainability",
-    body: "The goal is not just to ship once; it is to leave clear code, structure, and documentation that can keep growing.",
   },
 ];
 

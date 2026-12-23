@@ -1,284 +1,117 @@
-import {
-  ArrowRight,
-  Compass,
-  FileText,
-  Github,
-  Linkedin,
-  Mail,
-  Wrench,
-} from "lucide-react";
+import { ArrowRight, FileText, Github, Linkedin, Mail } from "lucide-react";
 import Section from "../components/layout/Section";
-import SectionIntro from "../components/ui/SectionIntro";
-import { leadershipImages, leadershipPillars } from "../data/leadership";
+import { leadershipImages } from "../data/leadership";
 import { profile } from "../data/profile";
-import { buildPrinciples } from "../data/skills";
 
-const systemsFlow = [
-  "Problem",
-  "Data flow",
-  "Ownership",
-  "Reliability",
-  "Interface",
+const workflow = [
+  ["Problem", "Find the task creating friction and decide what a better outcome looks like."],
+  ["Architecture", "Map the data, service boundaries, and failure modes before choosing the implementation."],
+  ["Interface", "Put the next action and the context a person needs on the same screen."],
+  ["Verification", "Test real workflows, including permissions, retries, and recovery."],
 ];
 
 const careerPath = [
-  {
-    stage: "Construction and electrical systems",
-    contribution:
-      "Work as an electrical technician and union heat and frost insulator built practical problem-solving, technical precision, diagnostics, and systems thinking.",
-  },
-  {
-    stage: "i.c.stars and United Airlines D.A.S.H.",
-    contribution:
-      "Served as technical lead on the team that won a competitive United Airlines RFP and delivered an AI-enabled customer analytics platform.",
-  },
-  {
-    stage: "Independent products and systems",
-    contribution:
-      "End-to-end ownership across SaaS, mobile and desktop applications, applied AI workflows, and multi-service automation platforms.",
-  },
-  {
-    stage: "Aon Data & Analytics",
-    contribution:
-      "Power BI reporting, enterprise workflow automation, business context, and a deeper understanding of data-driven construction operations.",
-  },
+  ["Electrical & construction", "Diagnosed electrical faults and worked in union construction, where safety, precision, and documentation were daily requirements."],
+  ["i.c.stars", "Led engineering on the team that won a competitive United Airlines RFP and delivered a customer analytics project."],
+  ["Independent products", "Built full-stack SaaS, mobile and desktop apps, applied AI tools, and automation for media and legacy hardware."],
+  ["Aon Data & Analytics", "Contribute to Power BI reporting and Power Platform automation for Construction & Infrastructure."],
 ];
 
 const contactActions = [
-  {
-    label: "Email",
-    value: profile.email,
-    href: "mailto:" + profile.email,
-    icon: Mail,
-  },
-  {
-    label: "LinkedIn",
-    value: "Connect professionally",
-    href: profile.links.linkedin,
-    icon: Linkedin,
-  },
-  {
-    label: "GitHub",
-    value: "Explore the engineering",
-    href: profile.links.github,
-    icon: Github,
-  },
-  {
-    label: "Resume",
-    value: "Download the latest PDF",
-    href: profile.resumeHref,
-    icon: FileText,
-    download: true,
-  },
+  { label: "Email", detail: profile.email, href: "mailto:" + profile.email, icon: Mail },
+  { label: "LinkedIn", href: profile.links.linkedin, icon: Linkedin, external: true },
+  { label: "GitHub", href: profile.links.github, icon: Github, external: true },
+  { label: "Download résumé", href: profile.resumeHref, icon: FileText, download: true },
 ];
 
 export default function About() {
   return (
     <>
-      <Section>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(300px,390px)] lg:items-center">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
-              About
-            </p>
-            <h1 className="mt-6 max-w-4xl text-3xl font-semibold leading-[1.02] tracking-[-0.045em] text-slate-950 sm:text-5xl lg:text-6xl">
-              {profile.philosophy}
+      <Section className="pt-8 sm:pt-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(300px,390px)] lg:items-center">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-wider text-teal-800">About</p>
+            <h1 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-5xl">
+              From electrical systems to full-stack products
             </h1>
-            <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-700 sm:text-xl">
-              I am a software engineer driven by curiosity about how things
-              work, how they connect, and how they can be improved. My interests
-              span software engineering, systems architecture, data analytics,
-              business intelligence, and applied artificial intelligence.
-            </p>
-            <p className="mt-5 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg">
-              At Aon, I combine my technical background and construction
-              experience to contribute to data-driven solutions, reporting, and
-              process automation. Although my tools have changed, my approach is
-              the same: understand the problem, break it down, and build
-              something that works reliably.
-            </p>
+            <div className="mt-5 max-w-[54ch] space-y-3 text-base leading-7 text-slate-700 sm:text-lg sm:leading-8">
+              <p>I started in electrical troubleshooting and industrial construction.</p>
+              <p>Tracing faults in physical systems taught me to build software that’s easy to diagnose and interfaces that make problems visible.</p>
+              <p>Today I build full-stack products and work in data and analytics at Aon.</p>
+            </div>
           </div>
-
-          <figure className="overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-950 shadow-[0_30px_80px_-50px_rgba(15,23,42,0.75)]">
+          <figure className="max-w-[24rem] overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-950 shadow-[0_30px_80px_-50px_rgba(15,23,42,0.75)] lg:max-w-none">
             <img
               src={leadershipImages.headshot}
               alt="Portrait of Bonny Makaniankhondo"
-              className="aspect-[4/5] w-full object-cover object-top sm:aspect-auto sm:h-[28rem]"
+              className="aspect-[4/5] w-full object-cover object-top"
             />
           </figure>
         </div>
       </Section>
 
-      <Section tone="subtle">
-        <SectionIntro
-          eyebrow="Systems first"
-          title="Understand the system before polishing the surface."
-          subtitle="The sequence is deliberate: clarify the work, map responsibility, protect the failure boundaries, and then make the interface feel simple."
-        />
-
-        <ol
-          aria-label="Bonny's systems-first sequence"
-          className="mt-9 grid overflow-hidden border-y border-slate-300/80 sm:grid-cols-5"
-        >
-          {systemsFlow.map((step, index) => (
-            <li
-              key={step}
-              className="relative border-b border-slate-300/80 px-4 py-5 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0"
-            >
-              <span className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-teal-700">
+      <Section tone="subtle" aria-labelledby="build-heading">
+        <h2 id="build-heading" className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+          How I build
+        </h2>
+        <ol className="mt-6 grid grid-cols-1 gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
+          {workflow.map(([stage, description], index) => (
+            <li key={stage} className="min-w-0 border-t border-slate-300 py-4">
+              <span className="text-xs font-semibold tracking-wider text-teal-800" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <p className="mt-2 font-semibold text-slate-950">{step}</p>
+              <h3 className="mt-2 text-lg font-semibold text-slate-950">{stage}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-700">{description}</p>
             </li>
           ))}
         </ol>
-
-        <div className="mt-10 grid gap-x-8 gap-y-7 md:grid-cols-2">
-          {buildPrinciples.map((principle) => (
-            <article key={principle.title} className="border-t border-slate-300 pt-5">
-              <h2 className="text-lg font-semibold text-slate-950">
-                {principle.title}
-              </h2>
-              <p className="mt-3 text-sm leading-6 text-slate-600">
-                {principle.body}
-              </p>
-            </article>
-          ))}
-        </div>
       </Section>
 
-      <Section>
-        <div className="grid gap-10 lg:grid-cols-[minmax(230px,0.55fr)_minmax(0,1.45fr)]">
-          <div>
-            <Wrench className="h-6 w-6 text-teal-700" />
-            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
-              The path here
-            </p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-              Range became an engineering advantage.
-            </h2>
-            <p className="mt-5 text-base leading-7 text-slate-600">
-              Each chapter added a different way to understand risk, people,
-              products, and the systems that connect them.
-            </p>
-          </div>
-
-          <ol className="border-t border-slate-300">
-            {careerPath.map((entry, index) => (
-              <li
-                key={entry.stage}
-                className="grid gap-3 border-b border-slate-300 py-6 sm:grid-cols-[3rem_minmax(190px,0.7fr)_minmax(0,1.3fr)] sm:gap-6"
-              >
-                <span className="text-xs font-semibold tracking-[0.18em] text-teal-700">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="font-semibold text-slate-950">{entry.stage}</h3>
-                <p className="text-sm leading-6 text-slate-600">
-                  {entry.contribution}
-                </p>
+      <Section aria-labelledby="background-heading">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(200px,0.45fr)_minmax(0,1fr)]">
+          <h2 id="background-heading" className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+            Background
+          </h2>
+          <ol className="min-w-0 divide-y divide-slate-300 border-y border-slate-300">
+            {careerPath.map(([stage, description]) => (
+              <li key={stage} className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-[minmax(0,0.6fr)_minmax(0,1fr)] sm:gap-4">
+                <h3 className="font-semibold text-slate-950">{stage}</h3>
+                <p className="max-w-prose text-sm leading-6 text-slate-700">{description}</p>
               </li>
             ))}
           </ol>
         </div>
       </Section>
 
-      <Section tone="subtle">
-        <div className="grid gap-10 lg:grid-cols-[minmax(230px,0.55fr)_minmax(0,1.45fr)]">
-          <div>
-            <Compass className="h-6 w-6 text-teal-700" />
-            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
-              How I work
-            </p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-              Clear ownership starts with clear communication.
-            </h2>
-            <p className="mt-5 text-base leading-7 text-slate-600">
-              I work best where people listen carefully, explain tradeoffs,
-              follow through, and make technical work understandable to the
-              people relying on it.
-            </p>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            {leadershipPillars.map((pillar) => (
-              <article
-                key={pillar.title}
-                className="border-t border-slate-300 px-1 py-5"
-              >
-                <h3 className="text-lg font-semibold text-slate-950">
-                  {pillar.title}
-                </h3>
-                <p className="mt-3 text-sm leading-6 text-slate-600">
-                  {pillar.body}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </Section>
-
-      <Section
-        id="contact"
-        tabIndex={-1}
-        tone="accent"
-        className="scroll-mt-32 focus:outline-none"
-      >
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.9fr)] lg:items-start">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-teal-200">
-              Contact
-            </p>
-            <h2 className="mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-              Let’s build something useful.
-            </h2>
-            <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
-              I’m interested in work where software, data, automation, and
-              business strategy come together to simplify complexity and solve
-              meaningful problems.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-2">
-              {profile.targetAreas.map((area) => (
-                <span
-                  key={area}
-                  className="rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200"
-                >
-                  {area}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="border-t border-white/15">
-            {contactActions.map((action) => {
-              const Icon = action.icon;
+      <Section id="contact" tabIndex={-1} tone="accent" className="scroll-mt-32 focus:outline-none" aria-labelledby="contact-heading">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(320px,1fr)]">
+          <h2 id="contact-heading" className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            Contact
+          </h2>
+          <ul className="divide-y divide-white/15 border-y border-white/15">
+            {contactActions.map(({ detail, download, external, href, icon, label }) => {
+              const Icon = icon;
 
               return (
-                <a
-                  key={action.label}
-                  href={action.href}
-                  download={action.download || undefined}
-                  target={
-                    action.href.startsWith("http") ? "_blank" : undefined
-                  }
-                  rel={
-                    action.href.startsWith("http")
-                      ? "noopener noreferrer"
-                      : undefined
-                  }
-                  className="group flex items-center gap-4 border-b border-white/15 py-5 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-200 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-950"
-                >
-                  <Icon className="h-5 w-5 shrink-0 text-teal-200" />
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-semibold">{action.label}</span>
-                    <span className="mt-1 block wrap-anywhere text-sm text-slate-400 lg:truncate">
-                      {action.value}
+                <li key={label}>
+                  <a
+                    href={href}
+                    download={download}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    className="group flex min-h-12 items-center gap-3 py-3 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-200"
+                  >
+                    <Icon aria-hidden="true" className="size-5 shrink-0 text-teal-200" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold">{label}</span>
+                      {detail ? <span className="mt-1 block text-sm wrap-anywhere text-slate-300">{detail}</span> : null}
                     </span>
-                  </span>
-                  <ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-1" />
-                </a>
+                    <ArrowRight aria-hidden="true" className="size-4 shrink-0 transition-transform group-hover:translate-x-1" />
+                  </a>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </div>
       </Section>
     </>

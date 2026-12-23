@@ -1,16 +1,12 @@
 # Bonny Makaniankhondo — Portfolio
 
-A React portfolio presenting my work across full-stack software engineering, systems architecture, data and analytics, business intelligence, enterprise automation, and applied AI.
-
-## Current Profile
-
-I am a Software Engineer and Data & Analytics Apprentice at Aon within its Construction & Infrastructure team in Chicago. The portfolio connects current Power BI and Power Platform work with full-stack products, hardware-integrated software, mobile applications, and applied AI workflows.
+Bonny Makaniankhondo is a software engineer and product builder in Chicago and a Data & Analytics Apprentice with Aon’s Construction & Infrastructure team.
 
 ## Featured Work
 
 - **Time Ledger** — a live multi-workspace SaaS product for time tracking, teams, clients, projects, reporting, and billing workflows
 - **Chef BonBon** — a live mobile-first AI recipe PWA built with React, Express, the OpenAI API, and Supabase PostgreSQL
-- **Personal Media & NAS Automation Platform** — a locally validated four-service ecosystem with BM Radio as its listener-facing layer and physical TrueNAS deployment planned
+- **Personal Media & NAS Automation Platform** — a locally validated media ingestion, organization, and playback system
 - **United Airlines D.A.S.H.** — an AI-enabled customer analytics platform delivered as technical lead through a competitive i.c.stars RFP
 - **NanoDash** — a Windows desktop systems and hardware-integration application for second-generation iPod nano devices
 - **Boogie**, **ICAA Headquarters / SyncUp**, and **Resume Agent** — mobile analytics, community operations, and AI document-workflow systems
@@ -23,15 +19,13 @@ I am a Software Engineer and Data & Analytics Apprentice at Aon within its Const
 - Lucide React
 - `@chenglou/pretext` for selected editorial headings
 
-No component framework or new runtime dependency was added for the V2 redesign.
-
 ## Routes
 
 - `/` — Home
 - `/work` — flagship and additional work
 - `/work/:slug` — reusable project case studies
 - `/experience` — experience, education, and professional development
-- `/about` — systems approach, technical background, working style, and the `#contact` action section
+- `/about` — background, build workflow, and `#contact`
 - `/contact` — legacy redirect to `/about#contact`
 
 Legacy paths (`/projects`, `/leadership`, `/career`, `/client`, `/geekweek`, `/wellness`, and `/contact`) redirect to the appropriate current route.

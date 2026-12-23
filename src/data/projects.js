@@ -16,60 +16,111 @@ import timeLedgerProjectsImage from "../assets/projects/time-ledger/time-ledger-
 import timeLedgerSignInImage from "../assets/projects/time-ledger/time-ledger-sign-in.png";
 import timeLedgerTimesheetsImage from "../assets/projects/time-ledger/time-ledger-timesheets.png";
 import unitedImage from "../assets/photos/dasha.png";
-import workingImage from "../assets/photos/working.png";
 import bmRadioAudiobookImage from "../assets/projects/bm-radio/bm-radio-audiobook.jpg";
 import bmRadioLibraryImage from "../assets/projects/bm-radio/bm-radio-library.jpg";
 import bmRadioNowPlayingImage from "../assets/projects/bm-radio/bm-radio-now-playing.jpg";
 import nanoDashDesktopImage from "../assets/projects/nanodash/nanodash-desktop.png";
+import { leadershipImages } from "./leadership";
+
+export const flagshipSlugs = [
+  "time-ledger",
+  "chefbonbon",
+  "nas-media-platform",
+  "united-airlines-customer-insights",
+  "nanodash",
+];
+
+export const additionalSlugs = ["boogie", "syncup", "resume-agent"];
 
 export const projects = [
   {
     slug: "time-ledger",
-    eyebrow: "Full-stack SaaS",
     title: "Time Ledger",
-    shortTitle: "Time Ledger",
+    status: "Live V2",
+    role: "Product design & full-stack engineering",
+    stack: ["React", "TypeScript", "FastAPI", "PostgreSQL"],
     summary:
-      "A live multi-tenant time tracking and billing platform rebuilt through a production V2 rollout, with weekly timesheets, direct invoice delivery, shared-team billing, access recovery, and operational reporting.",
-    secondary:
-      "Production V2 combines server-authoritative billing, audited email delivery, multi-workspace isolation, and responsive workflows for small teams.",
-    highlights: [
-      "Live V2 product at timeledger.me with a rebuilt responsive application shell and workflow-specific views.",
-      "Multi-workspace SaaS architecture with organization-level data isolation.",
-      "Server-authoritative invoice review, short or detailed email delivery, idempotency protection, and delivery history.",
-      "Shared-team rates, incomplete-time warnings that name missing teammates, and one-time reminder emails.",
-      "Google and password access, password setup and recovery, invites, onboarding, archive states, and account safeguards.",
-    ],
+      "Track time, review client billing, and send invoices from one workspace.",
     problem:
-      "Small teams and independent contractors often manage clients, projects, hours, and billing across disconnected spreadsheets, messages, and notes. Time Ledger centralizes that workflow so teams can track work, review weekly totals, manage clients and projects, and generate cleaner client-ready billing summaries from one system.",
-    systemTitle: "Architecture / stack",
-    systemText:
-      "Time Ledger is structured as a product-grade SaaS system: a React and TypeScript frontend, a FastAPI service layer, Supabase Auth for identity, and PostgreSQL-backed relational workflows for workspaces, memberships, clients, projects, time entries, invoice delivery, reminders, and reporting.",
-    system: [
-      "Multi-tenant workspace model with every workflow scoped by organization.",
-      "React 19, TypeScript, Vite, TanStack Query, Recharts, and Tailwind on the frontend.",
-      "FastAPI, SQLAlchemy 2.x, Alembic, Pydantic settings, and PostgreSQL on the backend.",
-      "Supabase Auth for Google or password access, protected workflows, password setup, and recovery.",
-      "Server-generated billing totals, audited invoice delivery, shared-team reminders, and required work descriptions.",
-    ],
-    owned: [
-      "Built the product end to end across frontend, backend, database, authentication, deployment, and workflow design.",
-      "Designed the workspace, membership, client, project, invitation, time-entry, archive, and billing data flows.",
-      "Implemented the workflows that turn tracked time into weekly summaries, shared-team billing review, and directly delivered client invoices.",
-      "Rebuilt the product through a phased V2 rollout with contract tests protecting permissions, billing rules, and account lifecycle behavior.",
-      "Connected user-facing product decisions to backend models so the system stayed maintainable as features grew.",
-    ],
+      "Small teams piece together billable hours, projects, and client invoices across spreadsheets and messages.",
+    visualCaption:
+      "Log weekly hours and review totals by client and project.",
     decisions: [
-      "Designed around multi-tenant workspace isolation instead of treating permissions as an afterthought.",
-      "Kept billing authority on the server so invoice totals, line items, recipients, and send history are based on persisted records.",
-      "Used idempotency records and delivery history so retries cannot silently send the same invoice twice.",
-      "Used migrations, archive states, account lifecycle rules, and guarded data flows to make the product easier to maintain.",
-      "Chose practical product workflows over unnecessary complexity so the app could support real users sooner.",
+      {
+        title: "Server-owned invoice review",
+        body: [
+          "The server calculates totals, line items, and recipients from saved records.",
+          "Teams check the amount before sending a short or detailed client email.",
+        ],
+      },
+      {
+        title: "Retry-safe delivery",
+        body: [
+          "Idempotency records prevent duplicate sends on retry.",
+          "Delivery history gives teams a record to check before sending again.",
+        ],
+      },
+      {
+        title: "Workspace boundaries",
+        body: [
+          "Organization-scoped memberships isolate clients, projects, time entries, and billing.",
+          "Weekly reporting preserves historical rates.",
+        ],
+      },
+      {
+        title: "Shared-team billing",
+        body: [
+          "Shared rates support team invoices.",
+          "Warnings identify missing teammates, and a one-time reminder helps close the week.",
+        ],
+      },
     ],
-    interesting:
-      "Time Ledger is the strongest portfolio proof point because it covers the real surface area of a production SaaS product: tenancy, auth, invoice delivery, shared-team billing, reminders, data modeling, reporting, deployment, testing, and lifecycle safeguards.",
-    note: "The live product demonstrates the production V2 architecture, billing invariants, rollout decisions, and tested account workflows.",
-    status: "Live V2 product",
-    workMeta: "React 19 · FastAPI · PostgreSQL · Production V2",
+    specs: [
+      {
+        label: "Product",
+        value: [
+          "Responsive V2 shell.",
+          "Client and project records, weekly timesheets, required work descriptions, reporting, and invoice delivery.",
+        ],
+      },
+      {
+        label: "Frontend",
+        value: [
+          "React 19, TypeScript, Vite, TanStack Query, Recharts, Tailwind CSS.",
+        ],
+      },
+      {
+        label: "Backend",
+        value: [
+          "FastAPI, SQLAlchemy 2.x relational models, PostgreSQL, Alembic migrations, Pydantic settings.",
+        ],
+      },
+      {
+        label: "Account lifecycle",
+        value: [
+          "Supabase Auth supports Google and password sign-in, password setup and recovery, invites, onboarding, archiving, and account safeguards.",
+        ],
+      },
+      {
+        label: "Validation",
+        value: [
+          "Phased V2 rollout with contract tests for permissions, billing, and account lifecycle.",
+        ],
+      },
+      {
+        label: "Relational model",
+        value: [
+          "Organizations own memberships and invitations. Clients, projects, and time entries are scoped to the workspace.",
+          "Billing workflows persist invoice deliveries and reminders independently of the raw timesheet entries.",
+        ],
+      },
+      {
+        label: "Deployment",
+        value: [
+          "Netlify serves the frontend. Railway runs the API.",
+        ],
+      },
+    ],
     image: timeLedgerTimesheetsImage,
     imageAlt: "Time Ledger weekly timesheet workspace",
     media: {
@@ -85,164 +136,132 @@ export const projects = [
         alt: "Time Ledger client billing and invoice delivery workflow",
         title: "Billing delivery",
         caption:
-          "A scoped client-and-period workflow moves recorded work into invoice review, delivery, and a persistent audit trail.",
+          "Review line items for a client and billing period before sending an invoice.",
       },
       {
         image: timeLedgerInsightsImage,
         alt: "Time Ledger workspace reporting and insights dashboard",
         title: "Workspace insights",
         caption:
-          "Read-only reporting filters recorded time and amount patterns by client and period without rewriting historical rate behavior.",
+          "Filter time and amounts by client and period without changing historical rates.",
       },
       {
         image: timeLedgerClientsImage,
         alt: "Time Ledger client records workspace",
         title: "Client records",
         caption:
-          "Searchable active and archived client states keep billing identity and downstream project relationships explicit.",
+          "Find active and archived clients before assigning project work.",
       },
       {
         image: timeLedgerProjectsImage,
         alt: "Time Ledger project management workspace",
         title: "Client-first projects",
         caption:
-          "Project creation respects the data model: an active client must exist before project work can begin.",
+          "Choose an active client before creating a project.",
       },
       {
         image: timeLedgerSignInImage,
         alt: "Time Ledger secure workspace sign-in screen",
         title: "Workspace access",
         caption:
-          "The production access surface supports email and password, recovery, account creation, and Google sign-in.",
+          "Sign in with Google or email, create an account, or recover access.",
       },
     ],
   },
   {
     slug: "nas-media-platform",
-    eyebrow: "Multi-service systems engineering",
     title: "Personal Media & NAS Automation Platform",
     shortTitle: "Personal Media & NAS Platform",
+    status: "Locally Validated",
+    role: "Systems design & engineering",
+    stack: ["Python", "PostgreSQL", "SQLite"],
     summary:
-      "A coordinated four-application ecosystem that moves digital media from stable intake through human-reviewed organization into private listener-facing libraries.",
-    secondary:
-      "Locally validated with 21 real media files and zero SHA-256 mismatches; physical TrueNAS deployment is planned rather than completed.",
-    productSummary:
-      "BM Radio provides music and audiobook playback, while Intake Watcher, Archive Assistant, and Cleaner independently manage stable intake, classification, approved file operations, and evidence-based cleanup.",
-    highlights: [
-      "Four independent services with explicit ownership boundaries across Python, PostgreSQL, and SQLite.",
-      "21-file real-media local acceptance test completed with zero SHA-256 mismatches.",
-      "Human-in-the-loop workflows, fail-closed safety mechanisms, automated regression testing, and manifest generation.",
-      "BM Radio indexed 275 physical tracks as 261 logical recordings using PostgreSQL.",
-      "Physical TrueNAS deployment is planned rather than completed; Cleaner remains report-only for files with gated empty-folder execution.",
-    ],
+      "A self-hosted library for high-resolution music and audiobooks, from ingestion and organization to streaming.",
     problem:
-      "A long-term personal media archive needs more than storage. It needs safe intake, classification, human review, final-library organization, listener-facing access, auditability, and conservative leftover handling without accidental deletion.",
-    systemTitle: "Four-service architecture",
-    systemText:
-      "Each application owns a narrow responsibility so upload handling, classification, playback, and cleanup evidence do not blur into one unsafe process.",
-    system: [
-      "Intake Watcher promotes stable completed uploads without deep classification or final-library ownership.",
-      "Archive Assistant classifies non-photo media, groups multi-disc releases, manages quarantine review, requires human approval, performs final moves, and records manifests.",
-      "BM Radio provides music and audiobook listening, playlists, history, progress, and correct multi-disc audiobook ordering using PostgreSQL with read-only final-library media access.",
-      "Cleaner reads post-move evidence and remains report-only for files; reviewed empty folders can be removed only when every production gate is enabled.",
-    ],
-    services: [
-      {
-        name: "Intake Watcher",
-        responsibility: "Stable upload promotion",
-        details: [
-          "Checks upload stability before promotion into a ready state.",
-          "Does not perform deep classification.",
-          "Does not own final-library placement.",
-        ],
-      },
-      {
-        name: "Archive Assistant",
-        responsibility: "Review and final moves",
-        details: [
-          "Classifies non-photo media and groups multi-disc albums and audiobooks as single releases.",
-          "Supports metadata review, quarantine/restore/discard states, and human approval.",
-          "Performs approved final moves and writes move manifests plus append-only disposition records.",
-        ],
-      },
-      {
-        name: "BM Radio",
-        responsibility: "Listener-facing playback",
-        details: [
-          "Provides music and audiobook library, radio, playlists, history, progress, and multi-disc chapter ordering.",
-          "Uses PostgreSQL and preferred physical-source selection.",
-          "Treats final-library media as read-only.",
-        ],
-      },
-      {
-        name: "Cleaner",
-        responsibility: "Conservative leftover review",
-        details: [
-          "Reads Archive Assistant post-move evidence.",
-          "Classifies leftovers and produces reviewable plan reports with a 30-day default age gate.",
-          "Never deletes files; reviewed empty folders require four explicit production gates and fresh evidence.",
-        ],
-      },
-    ],
-    owned: [
-      "Designed the ownership and write boundaries across all four applications.",
-      "Built acceptance around real media, duplicate handling, hashes, regression baselines, and recovery documentation.",
-      "Kept human approval in front of final Archive Assistant moves, quarantine dispositions, and Cleaner execution.",
-      "Chose PostgreSQL for BM Radio and SQLite for Archive Assistant based on their different responsibilities.",
-      "Closed a coordinated production pass across all four repositories without weakening the system's read-only and human-approval boundaries.",
-    ],
+      "A growing archive needs a safe path from incoming files to a playable library with an audit trail.",
+    visualCaption:
+      "Browse the BM Radio library, queue music, and pick up audiobooks where you left off.",
     decisions: [
-      "Kept file deletion out of Cleaner while allowing only reviewed empty-folder removal behind four production gates.",
-      "Archive Assistant final moves require human approval and retain evidence for later review.",
-      "Quarantine actions append disposition records so restore, discard, and recovery decisions remain auditable.",
-      "Playback remains outside the cleanup path and uses read-only access to final media.",
-      "Local acceptance is stated separately from planned physical TrueNAS deployment.",
+      {
+        title: "Promote stable uploads",
+        body: [
+          "Intake Watcher releases completed files into a ready state.",
+          "Archive Assistant owns classification and final placement.",
+        ],
+      },
+      {
+        title: "Require approval for moves",
+        body: [
+          "Archive Assistant groups multi-disc releases and records approved moves and quarantine decisions for review and recovery.",
+        ],
+      },
+      {
+        title: "Isolate playback from cleanup",
+        body: [
+          "BM Radio has read-only access to the published library.",
+          "Cleanup reviews run from move evidence, so they stay outside the playback path.",
+        ],
+      },
+      {
+        title: "Verify the media end to end",
+        body: [
+          "Local acceptance covered 21 real media files with zero SHA-256 mismatches.",
+          "TrueNAS deployment is planned.",
+        ],
+      },
     ],
-    proof: [
-      {
-        label: "Independently owned services",
-        value: "4",
-        detail: "Narrow contracts across intake, organization, playback, and cleanup",
-      },
-      {
-        label: "Real-media acceptance",
-        value: "21 / 21",
-        detail: "Copied files completed",
-      },
-      {
-        label: "SHA-256 mismatches",
-        value: "0",
-        detail: "Every acceptance file verified",
-      },
-      {
-        label: "Logical recordings indexed",
-        value: "261",
-        detail: "From 275 physical tracks",
-      },
-    ],
-    supportingProof: [
-      {
-        label: "BM Radio",
-        value: "63 passed · 0 failed · 4 skipped",
-      },
+    specs: [
       {
         label: "Intake Watcher",
-        value: "14 / 14 passed",
+        value: [
+          "Promotes stable completed uploads into the ready queue.",
+          "Regression tests passed 14 of 14.",
+        ],
+      },
+      {
+        label: "Archive Assistant",
+        value: [
+          "Uses SQLite for non-photo metadata, grouped releases, and the human approval queue.",
+        ],
+      },
+      {
+        label: "BM Radio",
+        value: [
+          "PostgreSQL indexed 275 physical tracks as 261 logical recordings.",
+          "Playback includes radio, playlists, history, progress, source preference, and multi-disc chapter order.",
+          "Tests recorded 63 passed, 0 failed, and 4 skipped.",
+        ],
       },
       {
         label: "Cleaner",
-        value: "Files report-only · empty folders gated",
+        value: [
+          "Reads post-move evidence and produces review plans with a 30-day default age gate.",
+          "Empty-folder removal requires fresh evidence and four explicit production gates.",
+        ],
+      },
+      {
+        label: "Validation",
+        value: [
+          "Regression baselines cover duplicate handling and recovery workflows across the Python services.",
+        ],
+      },
+      {
+        label: "Archive evidence",
+        value: [
+          "Approved moves from Archive Assistant write manifests for downstream review.",
+          "The disposition log preserves which quarantine items were restored, discarded, or moved.",
+        ],
+      },
+      {
+        label: "Test baselines",
+        value: [
+          "Cleaner passed 9 of 9 tests in the recorded baseline.",
+          "The accepted BM Radio library included one audiobook alongside the indexed music collection.",
+        ],
       },
     ],
-    interesting:
-      "This platform demonstrates systems engineering beyond a single application: service boundaries, data ownership, conservative automation, multiple intentional database choices, real-media verification, testing, and recovery discipline.",
-    note:
-      "Cleaner never deletes files. Its only executable cleanup is reviewed empty-folder removal behind four production gates. Playback remains isolated from cleanup, and BM Radio cannot mutate archive media.",
-    status: "Locally validated · NAS planned",
-    workMeta: "4 services · 21 / 21 files · 0 SHA-256 mismatches",
     imageAlt:
       "BM Radio listener interface representing the product layer of the personal media infrastructure platform",
-    visualLabels: ["Intake Watcher", "Archive Assistant", "BM Radio", "Cleaner"],
     media: {
       kind: "mobile-stack",
       tone: "violet",
@@ -255,75 +274,109 @@ export const projects = [
     repositories: [
       {
         name: "BM Radio",
-        responsibility: "Listener-facing music and audiobook product",
         href: "https://github.com/bonny2long/BM_radio",
       },
       {
         name: "Archive Assistant",
-        responsibility: "Human-reviewed organization and final moves",
         href: "https://github.com/bonny2long/archive_assistant",
       },
       {
         name: "Cleaner",
-        responsibility: "Evidence-driven review with production-gated empty-folder cleanup",
         href: "https://github.com/bonny2long/cleaner",
       },
       {
         name: "Intake Watcher",
-        responsibility: "Stable upload promotion",
         href: "https://github.com/bonny2long/intake-watcher",
       },
     ],
   },
   {
     slug: "syncup",
-    eyebrow: "Community operations platform",
     title: "ICAA Headquarters / SyncUp",
-    shortTitle: "ICAA Headquarters",
+    shortTitle: "SyncUp",
+    status: "In Development",
+    role: "Architecture & full-stack delivery",
+    stack: ["React", "Node.js", "Express", "Supabase"],
     summary:
-      "A full-stack ICAA community operations platform connecting member directories, collaboration, project management, mentorship, messaging, opportunity sharing, evidence-based skill tracking, invitation-based onboarding, and administration.",
-    secondary:
-      "In development with React, Node.js, Express, Supabase PostgreSQL, Supabase Auth, role-based access control, and CI quality gates.",
-    highlights: [
-      "Ten role-aware platform areas spanning administration, collaboration, messaging, member directories, opportunities, mentorship, project management, newsletters, and skill tracking.",
-      "Invitation-based onboarding and mentorship scheduling with server-side validation that rejects expired time slots.",
-      "Supabase Auth, Supabase PostgreSQL, and role-based access control separate interns, residents, alumni, mentors, and administrators.",
-      "Production hardening upgraded the React, Vite, React Router, Express, charting, rate-limit, upload, email, and PDF foundations while closing dependency vulnerabilities.",
-      "GitHub Actions gates releases with client lint/build, server tests, and PostgreSQL SQL validation.",
-    ],
+      "An ICAA hub for finding members, booking mentorship, and collaborating on projects.",
     problem:
-      "Strong communities can still struggle when the systems around them are scattered. ICAA Headquarters is designed to centralize member visibility, collaboration, mentorship, projects, bookings, communication, and operational workflows so the community has a stronger digital home.",
-    systemTitle: "Production architecture",
-    systemText:
-      "The platform pairs a React 19 and Vite 8 client with an Express 5 API, a Supabase authentication bridge, and PostgreSQL-backed operational workflows. Role-aware product areas share services and domain rules without collapsing community, mentorship, project, skill, and admin responsibilities into one oversized surface.",
-    system: [
-      "React 19.2, Vite 8, Tailwind CSS 4, React Router 7, AG Charts 14, and Lucide React on the client.",
-      "Node.js 20+, Express 5, PostgreSQL, Supabase bearer-token authentication, rate limiting, and Swagger/OpenAPI on the server.",
-      "Role-based access separates interns, residents, alumni, mentors, and administrators across protected workflows.",
-      "Mentorship date/time validation is shared across availability, booking, profile, and rescheduling flows, with authoritative server checks and regression tests.",
-      "GitHub Actions runs deterministic client lint/build checks, server tests, and a PostgreSQL SQL guard before release work merges.",
-      "Consolidated admin and headquarters analytics queries, deferred system requests, and a trimmed chart bundle reduce avoidable client and API work.",
-    ],
-    owned: [
-      "Owned architecture and day-to-day delivery across the client, API, authentication bridge, relational workflows, and release process.",
-      "Built and refined ten connected product areas around distinct community roles instead of a generic one-size-fits-all dashboard.",
-      "Strengthened mentorship scheduling across availability, requests, profiles, and rescheduling while enforcing expired-time rules on the server.",
-      "Stabilized production through dependency and security upgrades, analytics query consolidation, request deferral, bundle trimming, and CI quality gates.",
-      "Hardened lifecycle operations with retryable cohort cleanup, transaction savepoints, and test coverage for best-effort work.",
-    ],
+      "Member information, projects, and mentorship bookings are hard to coordinate across disconnected tools.",
+    visualCaption:
+      "Use the headquarters dashboard to reach the workflows available to your role.",
     decisions: [
-      "Model roles clearly so the platform can grow without confusing permissions and responsibilities.",
-      "Use Supabase authentication and PostgreSQL-backed services to keep account identity and relational operations maintainable.",
-      "Reject expired mentorship times on the server even when the interface already filters them out.",
-      "Consolidate analytics queries and defer non-critical admin requests to reduce avoidable dashboard load.",
-      "Protect best-effort lifecycle work with savepoints and retries so one secondary failure does not corrupt the larger operation.",
-      "Keep the product centered on useful community workflows instead of vanity features.",
-      "Make linting, builds, server tests, and PostgreSQL SQL validation release gates instead of manual afterthoughts.",
+      {
+        title: "Invite members by role",
+        body: [
+          "Supabase Auth and PostgreSQL-backed services scope access for interns, residents, alumni, mentors, and administrators.",
+          "Ten product areas share identity and domain rules.",
+        ],
+      },
+      {
+        title: "Validate bookings on the server",
+        body: [
+          "Availability, requests, profiles, and rescheduling share date and time rules.",
+          "The API rejects expired slots even if the client already filters them.",
+        ],
+      },
+      {
+        title: "Keep dashboards responsive",
+        body: [
+          "Consolidated admin and headquarters analytics queries, deferred noncritical requests, and trimmed the chart bundle.",
+        ],
+      },
+      {
+        title: "Recover lifecycle jobs",
+        body: [
+          "Retryable cohort cleanup and transaction savepoints protect the larger operation when secondary work fails.",
+        ],
+      },
+      {
+        title: "Automate release checks",
+        body: [
+          "GitHub Actions runs client lint and build, server tests, and a PostgreSQL SQL guard.",
+        ],
+      },
     ],
-    interesting:
-      "SyncUp demonstrates both product breadth and operational depth: ten connected community surfaces, role and lifecycle semantics, mentorship domain rules, evidence-based skill data, production performance work, security maintenance, and automated release checks.",
-    status: "In development",
-    workMeta: "React · Node.js · Express · Supabase · RBAC",
+    specs: [
+      {
+        label: "Frontend",
+        value: [
+          "React 19.2, Vite 8, Tailwind CSS 4, React Router 7, AG Charts 14, and Lucide React.",
+        ],
+      },
+      {
+        label: "Backend",
+        value: [
+          "Node.js 20+, Express 5, Supabase bearer-token auth, PostgreSQL, rate limiting, and Swagger/OpenAPI.",
+        ],
+      },
+      {
+        label: "Maintenance",
+        value: [
+          "Client, charting, Express, rate-limit, upload, email, and PDF upgrades addressed security findings.",
+          "Regression tests cover mentorship scheduling and best-effort lifecycle work.",
+        ],
+      },
+      {
+        label: "Member discovery",
+        value: [
+          "Members use role-aware directories, opportunities, newsletters, and public project portfolios to find people and work.",
+        ],
+      },
+      {
+        label: "Collaboration",
+        value: [
+          "Project coordination, mentorship bookings, and messaging share the same account.",
+          "Skill tracking keeps evidence attached to member progress.",
+        ],
+      },
+      {
+        label: "Community administration",
+        value: [
+          "Invitation-based onboarding sits alongside intern lifecycle tracking, cohort cleanup, and role-specific governance.",
+        ],
+      },
+    ],
     image: syncUpDashboardImage,
     imageAlt: "ICAA Headquarters dashboard interface",
     media: {
@@ -338,68 +391,84 @@ export const projects = [
         alt: "ICAA Headquarters community directory interface",
         title: "Community directory",
         caption:
-          "Role-aware member discovery designed around a real community operating model.",
+          "Find members through a directory scoped to your role.",
       },
       {
         image: syncUpProjectImage,
         alt: "ICAA Headquarters project and collaboration interface",
         title: "Project collaboration",
         caption:
-          "Projects and collaboration workflows connect members to active work.",
+          "See active projects and coordinate work with members.",
       },
       {
         image: syncUpAdminImage,
         alt: "ICAA Headquarters admin workflow interface",
         title: "Admin workflow",
         caption:
-          "Administrative controls make lifecycle and governance responsibilities visible.",
+          "Review accounts and manage member lifecycle actions.",
       },
     ],
   },
   {
     slug: "united-airlines-customer-insights",
-    eyebrow: "Completed client-facing RFP project",
     title: "United Airlines D.A.S.H.",
-    shortTitle: "United Airlines D.A.S.H.",
+    status: "Completed Client Project",
+    role: "Technical lead · i.c.stars",
+    stack: ["React", "Anthropic Claude", "Power BI"],
     summary:
-      "An AI-enabled customer analytics platform developed through i.c.stars by the technical lead of the team selected in a competitive United Airlines RFP, supporting executive and analyst visibility into customer sentiment and operational feedback.",
-    secondary:
-      "Completed client-facing internship project pairing KPI dashboards, customer sentiment analysis, Anthropic Claude API insights, role-based access, and stakeholder communication.",
-    highlights: [
-      "Served as technical lead on the team selected by United Airlines in a competitive i.c.stars RFP.",
-      "AI-enabled insight layer using the Anthropic Claude API to analyze customer sentiment and generate structured recommendations.",
-      "Executive and analyst business intelligence dashboards with KPI layouts and role-based access control.",
-      "Translated stakeholder requirements into reporting workflows and delivered client demonstrations under deadline.",
-    ],
+      "Customer sentiment dashboards and AI-assisted recommendations for airline executives and analysts.",
     problem:
-      "United needed a faster way for executives and analysts to understand customer feedback, sentiment trends, hub-level issues, and operational patterns without relying only on scattered reports and manual interpretation.",
-    systemTitle: "Stack / system",
-    systemText:
-      "The project combined dashboard design, AI-supported insight generation, data visibility rules, and client-facing presentation. The focus was turning customer feedback into structured insights that could support better business decisions.",
-    system: [
-      "React-based dashboard architecture.",
-      "KPI modules designed around executive and analyst workflows.",
-      "AI-powered insight flow using Anthropic Claude.",
-      "Role-aware views and data access patterns.",
-      "Power BI used for visual reporting support during the client project.",
-    ],
-    owned: [
-      "Served as technical lead coordinating engineering tasks, architecture decisions, and cross-functional delivery.",
-      "Built responsive KPI and dashboard sections in React and shaped how AI-supported sentiment insights surfaced in the interface.",
-      "Translated stakeholder requirements into dashboard layouts, role-aware access rules, and reporting workflows.",
-      "Contributed debugging, documentation, demonstrations, and client presentation support.",
-    ],
+      "United’s executives and analysts needed to spot sentiment trends, hub issues, and operational patterns across scattered reports.",
+    visualCaption:
+      "Review KPI, hub, and sentiment trends from executive and analyst views.",
     decisions: [
-      "Design for executive clarity before adding more interface complexity.",
-      "Prioritize high-signal comparisons, filters, summaries, and recommendations.",
-      "Translate business questions into dashboard states that support action.",
-      "Keep the AI layer structured and useful instead of making it feel like a generic chatbot.",
+      {
+        title: "Design for two audiences",
+        body: [
+          "Role-aware access gives executives a KPI overview and gives analysts filters and comparisons for investigating customer feedback.",
+        ],
+      },
+      {
+        title: "Structure the AI output",
+        body: [
+          "Anthropic Claude turns feedback into structured findings and recommendations that surface in the dashboard.",
+        ],
+      },
+      {
+        title: "Turn requirements into reporting",
+        body: [
+          "Translated stakeholder questions into responsive React dashboard layouts and reporting flows.",
+          "Power BI supported visual reporting.",
+        ],
+      },
     ],
-    interesting:
-      "This is one of the strongest proof points because it combines frontend architecture, product thinking, AI-supported workflows, business translation, and client-facing delivery pressure in one project.",
-    note: "Completed client-facing internship project selected in a competitive United Airlines RFP through i.c.stars. No production deployment by United Airlines is claimed.",
-    status: "Completed client-facing project",
-    workMeta: "Technical Lead · React · Anthropic Claude · BI · RBAC",
+    specs: [
+      {
+        label: "Delivery",
+        value: [
+          "Led engineering coordination and architecture on the i.c.stars team that won a competitive United Airlines RFP.",
+        ],
+      },
+      {
+        label: "Client collaboration",
+        value: [
+          "Supported debugging, documentation, client presentations, and demonstrations.",
+        ],
+      },
+      {
+        label: "Executive and analyst views",
+        value: [
+          "Executive KPI modules surface summaries and trends at a glance.",
+          "Analysts use role-aware filters and hub-level comparisons to explore the customer feedback behind those summaries.",
+        ],
+      },
+      {
+        label: "Delivery constraints",
+        value: [
+          "The cross-functional i.c.stars team built to a client deadline, using stakeholder requirements to shape the reporting flows.",
+        ],
+      },
+    ],
     image: unitedImage,
     imageAlt: "United Airlines customer analytics dashboard interface",
     media: {
@@ -409,106 +478,188 @@ export const projects = [
       objectPosition: "object-top",
     },
     liveHref: "https://dash-by-metis.netlify.app/",
+    liveLabel: "View demo",
+    gallery: [
+      {
+        image: leadershipImages.unitedTeam,
+        alt: "Bonny and his team after the United Airlines client project",
+        title: "Client project team",
+        caption: "The i.c.stars team after the client presentation.",
+      },
+    ],
   },
   {
     slug: "resume-agent",
-    eyebrow: "AI workflow system",
     title: "Resume Agent",
-    shortTitle: "Resume Agent",
+    status: "In Development",
+    role: "Workflow design & engineering",
+    stack: ["Semantic search", "LLM APIs"],
     summary:
-      "An AI-assisted application workflow system that analyzes job descriptions, evaluates alignment, and generates tailored application materials from structured experience data.",
-    secondary:
-      "Built around semantic matching, structured scoring, keyword classification, document generation, and workflow automation instead of generic one-off prompting.",
-    highlights: [
-      "Job description parsing and structured requirement extraction.",
-      "Semantic matching with PostgreSQL and pgvector concepts.",
-      "ATS-style scoring rules, similarity ranking, and keyword classification.",
-      "Tailored resume and cover letter generation tied to role requirements.",
-      "Multi-provider LLM fallback strategy for more reliable output.",
-      "Reduced manual resume tailoring time by roughly 80%.",
-    ],
+      "Tailors résumés and cover letters to job requirements using structured experience and semantic matching.",
     problem:
-      "Applying to multiple roles usually means repeated rewriting, inconsistent alignment, and a lot of manual comparison between job descriptions and experience. Resume Agent turns that messy process into a repeatable system.",
-    systemTitle: "System focus",
-    systemText:
-      "The system is designed around structured application workflow: job intake, requirement parsing, semantic matching, ATS-style scoring, tailored generation, and tracking. The point is not just to generate text, but to keep the output tied to real role requirements.",
-    system: [
-      "Parsed job requirements feed each generation step.",
-      "Structured experience data is compared against role requirements.",
-      "Semantic matching supports better job-to-resume alignment.",
-      "Tailored resume and cover-letter outputs stay tied to the source role.",
-      "Multi-provider LLM fallback logic improves reliability.",
-      "Tracking is treated as part of the workflow, not an afterthought.",
-    ],
-    owned: [
-      "Framed the product around a real workflow problem instead of a one-off AI demo.",
-      "Designed the system flow from job description intake to tailored application output.",
-      "Implemented semantic matching concepts, scoring logic, and structured document generation flow.",
-      "Used the project to turn repeated job-search work into a reusable engineering system.",
-    ],
+      "Each new job posting means comparing experience and rewriting the same application documents.",
     decisions: [
-      "Start from structured requirements rather than generic content generation.",
-      "Keep the system useful for real applications, not just prompt experimentation.",
-      "Separate parsing, matching, scoring, generation, and tracking into clear workflow stages.",
-      "Use AI as part of a structured pipeline instead of relying on one ungrounded prompt.",
+      {
+        title: "Extract requirements first",
+        body: [
+          "Parse responsibilities and keywords so every draft follows the source role.",
+        ],
+      },
+      {
+        title: "Separate matching from writing",
+        body: [
+          "Rank experience before editing the document so applicants can review alignment before drafting.",
+        ],
+      },
+      {
+        title: "Make generation repeatable",
+        body: [
+          "Provider fallback supports document generation when a model request fails.",
+        ],
+      },
     ],
-    interesting:
-      "It combines AI output with systems thinking. The interesting part is not just generating documents, but building a workflow that stays aligned with real job requirements and reduces actual user friction.",
-    note: "This is an expanding portfolio case study. The current version documents the product goal, workflow architecture, AI layers, and automation logic while leaving room for implementation detail as the build evolves.",
-    status: "Active build",
-    image: workingImage,
+    specs: [
+      {
+        label: "Pipeline",
+        value: [
+          "Job intake, requirement parsing, keyword classification, scoring, document generation, and tracking.",
+        ],
+      },
+      {
+        label: "Matching",
+        value: [
+          "PostgreSQL and pgvector concepts support semantic search over structured experience.",
+        ],
+      },
+      {
+        label: "Result",
+        value: [
+          "The workflow reduced manual résumé tailoring time by roughly 80%.",
+        ],
+      },
+      {
+        label: "Experience matching",
+        value: [
+          "Similarity ranking and keyword classification weigh how structured experience maps to the requirements parsed from a job description.",
+          "An ATS-style score provides a separate alignment signal before the generation stage.",
+        ],
+      },
+      {
+        label: "Document outputs",
+        value: [
+          "The résumé and cover letter use the same structured experience and source role.",
+          "Application tracking keeps the tailored material associated with the job.",
+        ],
+      },
+    ],
     imageAlt:
-      "Bonny working on a laptop, representing the Resume Agent build in progress",
+      "Resume Agent workflow from job requirements through application tracking",
+    visualTitle: "Application workflow",
+    visualLabels: [
+      "Parse requirements",
+      "Rank experience",
+      "Draft documents",
+      "Track applications",
+    ],
+    media: {
+      kind: "system",
+      tone: "ink",
+    },
     githubHref: "https://github.com/bonny2long/resume-agent",
   },
   {
     slug: "chefbonbon",
-    eyebrow: "Live AI consumer product",
     title: "Chef BonBon",
-    shortTitle: "Chef BonBon",
+    status: "Live V2",
+    role: "Product design & full-stack engineering",
+    stack: ["React", "Express", "OpenAI", "Supabase"],
     summary:
-      "A production mobile-first recipe product that turns ingredients already in the kitchen into structured food or drink recipes, then supports saving, sharing, remixing, and step-by-step cooking.",
-    secondary:
-      "Chef BonBon V2 is live at chefbonbon.com as an installable PWA with structured AI output, a saved library, guided cook mode, social workflows, and production guardrails.",
-    highlights: [
-      "Live at chefbonbon.com with a mobile-first app shell, dark/light themes, and installable PWA behavior.",
-      "Strict structured recipe generation through the OpenAI Responses API, including quantities, servings, timed steps, tips, and drink-specific fields.",
-      "Full-screen cook mode with ingredient checklists, servings scaling, Wake Lock support, and per-step timers with chime and vibration.",
-      "Supabase Auth, Postgres, Row Level Security, profiles, saved recipes, feeds, reactions, comments, follows, remixes, and Mystery Basket challenges.",
-      "Layered food-only guardrails, moderation, quotas, rate limits, and safe error recovery around the AI workflow.",
-    ],
+      "Starts with ingredients already in your kitchen and turns them into food or drink recipes.",
     problem:
-      "Most recipe apps begin with a dish and send people shopping. Chef BonBon begins with what someone already has, then has to turn inconsistent ingredient input into a safe, structured recipe that remains useful through saving, sharing, scaling, and the actual cooking session on a phone.",
-    systemTitle: "Production V2 architecture",
-    systemText:
-      "The browser owns product interaction and reads social data directly through Supabase policies. A focused Express API verifies the caller, enforces quotas and guardrails, and turns ingredient requests into a strict recipe schema through the OpenAI Responses API.",
-    system: [
-      "React 19, Vite, Tailwind CSS, React Router, PWA manifest, and mobile safe-area-aware navigation on Netlify.",
-      "Node.js and Express on Railway for authenticated recipe generation, remixes, health checks, quotas, moderation, and rate limiting.",
-      "OpenAI Responses API with strict JSON Schema output so every recipe has a predictable, cookable structure.",
-      "Supabase Auth, anonymous guest sessions, Postgres, Storage, realtime updates, and Row Level Security for private and public data.",
-      "Shareable recipe and profile routes, link previews, resilient loading/error states, and stale-deploy recovery.",
-    ],
-    owned: [
-      "Rebuilt the original MVP into the production V2 product across interaction design, frontend, API, data model, security policies, and deployment.",
-      "Designed the ingredient-to-recipe workflow, strict recipe schema, generation sequence, recipe detail view, and full-screen cook mode.",
-      "Implemented saved recipes, social feeds, profiles, follows, reactions, comments, remixes, cook-photo posts, and weekly challenges.",
-      "Migrated the product toward one relational recipe model with visibility rules instead of duplicating private and public records.",
-      "Added production safeguards for unsafe or off-topic requests, prompt injection patterns, guest quotas, request abuse, and recoverable failures.",
-    ],
+      "Most recipe apps start with a dish and send people shopping. Cooks need usable steps for what they already have.",
+    visualCaption:
+      "Enter ingredients, review the recipe, and follow the timed steps on your phone.",
     decisions: [
-      "Chose a mobile-first PWA so the product works immediately on a phone while retaining an upgrade path to a native client.",
-      "Required strict structured output instead of parsing free-form model text, enabling scaling, checklists, timers, feed cards, and consistent storage.",
-      "Kept recipe generation in a narrow API while ordinary product data flows directly through Supabase and Row Level Security.",
-      "Used anonymous Supabase sessions plus server-side quotas so guests can try the product without making cost controls browser-dependent.",
-      "Built safety as a layered server concern: input screening, moderation, schema-level refusal, rate limiting, and food-handling constraints.",
+      {
+        title: "Generate to a strict schema",
+        body: [
+          "The OpenAI Responses API returns quantities, servings, tips, timed steps, and drink-specific fields.",
+          "Structured data powers scaling, checklists, timers, and feed cards.",
+        ],
+      },
+      {
+        title: "Design for cooking on a phone",
+        body: [
+          "An installable PWA pairs full-screen cook mode with Wake Lock, per-step timers, chimes, and vibration.",
+        ],
+      },
+      {
+        title: "Keep one recipe model",
+        body: [
+          "A relational model uses visibility rules for saved and public recipes.",
+          "Supabase Row Level Security protects reads, including guest sessions.",
+        ],
+      },
+      {
+        title: "Put guardrails on the server",
+        body: [
+          "The Express API verifies callers and enforces food-only screening, moderation, refusal, quotas, rate limits, and recovery.",
+        ],
+      },
     ],
-    interesting:
-      "Chef BonBon now demonstrates a complete consumer AI product rather than an isolated generation demo: constrained model output, relational data and permissions, a mobile interaction system, social loops, real cooking utilities, safety controls, and independent frontend/API deployment.",
-    note:
-      "The public V2 product is live on its own domain. The screenshots below show the production mobile workflow from ingredient entry through generation, saving, and timed cook mode.",
-    status: "Live V2 product",
-    workMeta: "React 19 · OpenAI Responses API · Supabase · Mobile PWA",
+    specs: [
+      {
+        label: "Client",
+        value: [
+          "React 19, Vite, Tailwind CSS, React Router, dark/light themes, safe-area navigation, and a PWA manifest on Netlify.",
+        ],
+      },
+      {
+        label: "API",
+        value: [
+          "Node.js and Express on Railway.",
+          "Handles generation, remixes, health checks, and prompt-injection screening.",
+        ],
+      },
+      {
+        label: "Data",
+        value: [
+          "Supabase Auth, anonymous sessions, PostgreSQL, Storage, real-time updates, and Row Level Security.",
+        ],
+      },
+      {
+        label: "Community",
+        value: [
+          "Saved recipes, feeds, profiles, follows, reactions, comments, remixes, cook-photo posts, and Mystery Basket challenges.",
+        ],
+      },
+      {
+        label: "Delivery",
+        value: [
+          "Rebuilt the MVP for V2 with shareable recipe and profile routes, link previews, recoverable loading states, and stale-deploy recovery.",
+        ],
+      },
+      {
+        label: "Recipe structure",
+        value: [
+          "Food and drink use one ingredient-to-recipe flow. Drinks include their own fields in the output schema.",
+          "The same recipe data feeds detail pages, scaled quantities, saved recipes, and shared cards.",
+        ],
+      },
+      {
+        label: "Cooking session",
+        value: [
+          "The checklist and serving count stay in the active cooking session while individual step timers run.",
+          "Wake Lock keeps the screen available during hands-on prep.",
+        ],
+      },
+      {
+        label: "Publishing",
+        value: [
+          "Shareable recipe and profile routes include link previews. Visibility policies distinguish saved recipes from public content.",
+        ],
+      },
+    ],
     imageAlt: "Chef BonBon mobile recipe generation and guided cooking interface",
     media: {
       kind: "mobile-showcase",
@@ -536,9 +687,9 @@ export const projects = [
       {
         image: chefBonBonGeneratingImage,
         alt: "Chef BonBon staged recipe-generation progress screen",
-        title: "Designed generation state",
+        title: "Recipe generation",
         caption:
-          "A staged progress sequence makes the model wait understandable instead of leaving the cook with a generic spinner.",
+          "Follow the stages of recipe generation after submitting your ingredients.",
         frameClassName: "aspect-[45/64]",
         imageClassName:
           "absolute left-0 top-0 h-auto w-full max-w-none -translate-y-[9.8%]",
@@ -548,7 +699,7 @@ export const projects = [
         alt: "Chef BonBon saved recipe library with search and filters",
         title: "Searchable saved library",
         caption:
-          "Saved recipes can be searched and filtered by food or drink type and cooking method.",
+          "Filter saved food and drink recipes by category or cooking method.",
         frameClassName: "aspect-[45/64]",
         imageClassName:
           "absolute left-0 top-0 h-auto w-full max-w-none -translate-y-[9.8%]",
@@ -558,7 +709,7 @@ export const projects = [
         alt: "Chef BonBon public profile and shared recipe area",
         title: "Profiles and sharing",
         caption:
-          "Profiles connect shared recipes, follows, reactions, comments, and cook-photo posts to a visible identity.",
+          "Browse shared recipes, reactions, comments, and cook-photo posts from a profile.",
         frameClassName: "aspect-[45/64]",
         imageClassName:
           "absolute left-0 top-0 h-auto w-full max-w-none -translate-y-[9.8%]",
@@ -566,9 +717,9 @@ export const projects = [
       {
         image: chefBonBonCookTimerImage,
         alt: "Chef BonBon cook mode with an active step timer",
-        title: "Cooking-aware timers",
+        title: "Step timers",
         caption:
-          "Timers live inside the active recipe step and continue alongside the ingredient checklist and serving state.",
+          "Run a step timer while keeping the checklist and serving size in view.",
         frameClassName: "aspect-[45/64]",
         imageClassName:
           "absolute left-0 top-0 h-auto w-full max-w-none -translate-y-[9.8%]",
@@ -578,49 +729,64 @@ export const projects = [
   },
   {
     slug: "nanodash",
-    eyebrow: "Systems & hardware integration",
     title: "NanoDash",
-    shortTitle: "NanoDash",
+    status: "Hardware Validated",
+    role: "Desktop & systems engineering",
+    stack: ["Python", "WebView2", "FFmpeg"],
     summary:
-      "A local Windows desktop application for managing music, playlists, and artwork on a second-generation iPod nano without relying on iTunes, built around binary fidelity and safe device writes.",
-    secondary:
-      "Built and validated on physical second-generation iPod nano hardware with staged changes, backup verification, and rollback.",
-    highlights: [
-      "Proprietary binary database parsing and serialization that preserves undocumented fields.",
-      "Byte-exact round-trip verification before changes are committed to device storage.",
-      "Staged changes, transactional writes, and atomic database replacement with backup and rollback.",
-      "Music imports, FFmpeg media handling, playlist management, and artwork synchronization in a packaged Windows WebView2 app.",
-      "Validated directly on physical second-generation iPod nano hardware.",
-    ],
+      "Manage music, playlists, and artwork on a second-generation iPod nano from Windows without iTunes.",
     problem:
-      "Managing music on legacy hardware without iTunes requires reading and writing proprietary binary databases where a single field or offset error can corrupt track indexes or break playback on the device.",
-    systemTitle: "Systems architecture & stack",
-    systemText:
-      "NanoDash pairs a Python binary-processing engine and FFmpeg media pipeline with a packaged Windows desktop interface powered by WebView2.",
-    system: [
-      "Python parser and serializer for proprietary iPod nano database formats.",
-      "Preservation of unknown binary fields with deterministic byte-exact round-trip verification.",
-      "A staging layer that separates track imports, playlist updates, and artwork preparation from device writes.",
-      "Atomic database replacement with pre-write backups, post-write verification, and rollback recovery.",
-      "A packaged Windows desktop application using WebView2 and FFmpeg for local hardware workflows.",
-    ],
-    owned: [
-      "Implemented binary database parsing, field preservation, and byte-exact serialization verification.",
-      "Designed staged transactional writes, atomic database replacement, backup creation, and rollback safeguards.",
-      "Built local music import, playlist management, and album-artwork synchronization workflows.",
-      "Packaged the Windows application and validated core workflows on physical hardware.",
-    ],
+      "The iPod nano uses a proprietary database where a small format error can break track indexes or playback.",
+    visualCaption:
+      "Browse the connected library and check device status before staging changes.",
     decisions: [
-      "Preserve undocumented binary fields verbatim instead of overwriting unfamiliar record bytes.",
-      "Require byte-exact round-trip verification before any device database is replaced.",
-      "Use staged changes and atomic replacement with backup and rollback instead of in-place mutation.",
-      "Treat hardware safety and data integrity as the primary product boundary.",
+      {
+        title: "Preserve unknown binary fields",
+        body: [
+          "The Python parser round-trips undocumented fields byte for byte and verifies serialization before writing to the device.",
+        ],
+      },
+      {
+        title: "Stage changes before writing",
+        body: [
+          "Stage media and playlist changes so the device database stays untouched during preparation.",
+          "Atomic replacement makes verification and rollback possible after each write.",
+        ],
+      },
+      {
+        title: "Test on original hardware",
+        body: [
+          "Validated the core workflows on a physical second-generation iPod nano.",
+        ],
+      },
     ],
-    interesting:
-      "NanoDash is a systems engineering and hardware integration project rather than simply a music application: every user action depends on binary fidelity, transactional safety, and verified behavior on real hardware.",
-    note: "Built and validated on physical second-generation iPod nano hardware. The source repository is private, so no source link is published.",
-    status: "Hardware validated",
-    workMeta: "Python · Windows · WebView2 · FFmpeg · Binary processing",
+    specs: [
+      {
+        label: "Desktop",
+        value: [
+          "Packaged Windows app with WebView2 and FFmpeg for local media import, playlist management, and artwork.",
+        ],
+      },
+      {
+        label: "Engine",
+        value: [
+          "Python parser and serializer for the proprietary iPod database, with deterministic byte-exact verification.",
+        ],
+      },
+      {
+        label: "Device writes",
+        value: [
+          "Track imports, playlist edits, and artwork sync accumulate in a staging layer before the device database is replaced.",
+          "Atomic replacement protects the original file until a new database is prepared.",
+        ],
+      },
+      {
+        label: "Recovery sequence",
+        value: [
+          "Back up the database before replacement. Verify the result after writing, with the backup available for rollback.",
+        ],
+      },
+    ],
     image: nanoDashDesktopImage,
     imageAlt:
       "NanoDash Windows desktop interface showing an iPod nano library, device status, and recovery guidance",
@@ -633,59 +799,73 @@ export const projects = [
   },
   {
     slug: "boogie",
-    eyebrow: "Mobile product & venue analytics",
     title: "Boogie",
-    shortTitle: "Boogie",
+    status: "In Development",
+    role: "Product architecture",
+    stack: ["React Native", "Fastify", "Prisma", "PostGIS"],
     summary:
-      "A nightlife discovery and venue analytics platform connecting a React Native and Expo consumer app, a venue dashboard, a Fastify API, shared TypeScript packages, and a PostgreSQL and PostGIS data layer.",
-    secondary:
-      "In development, combining location-based discovery for guests with attendance, dwell-time, DJ-impact, and pricing analytics for venues.",
-    highlights: [
-      "React Native and Expo consumer application for location-based venue discovery.",
-      "React and TypeScript venue dashboard for attendance, dwell-time, DJ-impact, and pricing analysis.",
-      "Fastify API with Prisma and shared TypeScript packages across mobile, web, and server.",
-      "Dockerized PostgreSQL and PostGIS infrastructure for geospatial data.",
-    ],
+      "Helps people find nightlife nearby and gives venues a dashboard for attendance and pricing.",
     problem:
-      "People looking for nightlife rely on fragmented social feeds with limited local context, while venues lack structured analytics connecting attendance patterns, dwell time, DJ bookings, and pricing decisions.",
-    systemTitle: "Platform architecture & stack",
-    systemText:
-      "Boogie connects a consumer mobile client and venue analytics dashboard through a Fastify API, shared TypeScript packages, and a PostgreSQL and PostGIS geospatial backend.",
-    system: [
-      "React Native and Expo mobile application for location-based nightlife discovery.",
-      "React and TypeScript venue dashboard presenting attendance, dwell-time, DJ-impact, and pricing signals.",
-      "Fastify API and Prisma data layer backed by PostgreSQL and PostGIS.",
-      "Shared TypeScript packages keeping domain models and API contracts synchronized.",
-      "Dockerized development infrastructure for reproducible API and geospatial database services.",
-    ],
-    owned: [
-      "Architected the system across the consumer mobile app, venue analytics dashboard, backend API, and shared packages.",
-      "Designed PostgreSQL and PostGIS data models for location-based venue discovery.",
-      "Modeled venue analytics around attendance patterns, dwell time, DJ impact, and pricing.",
-    ],
+      "Nightlife discovery is scattered across social feeds. Venues need a way to connect attendance, dwell time, bookings, and pricing.",
+    visualCaption:
+      "A shared API connects mobile venue discovery with a venue analytics dashboard.",
     decisions: [
-      "Use PostgreSQL with PostGIS so geospatial discovery stays inside the relational data layer.",
-      "Share TypeScript packages across mobile, dashboard, and API surfaces to reduce contract drift.",
-      "Build the product as both a consumer discovery experience and a venue business intelligence platform.",
-      "Keep the repository private while the core product remains in development.",
+      {
+        title: "Query locations in the database",
+        body: [
+          "PostgreSQL and PostGIS keep location-based discovery and geospatial data in the relational layer.",
+        ],
+      },
+      {
+        title: "Share contracts across clients",
+        body: [
+          "Shared TypeScript packages define the data contracts for the mobile app, dashboard, and API.",
+        ],
+      },
+      {
+        title: "Give venues operational signals",
+        body: [
+          "Modeled attendance, dwell time, DJ impact, and pricing for the venue analytics dashboard.",
+        ],
+      },
     ],
-    interesting:
-      "Boogie brings consumer mobile engineering, geospatial data, and venue business intelligence together in one TypeScript ecosystem.",
-    note: "Boogie is in active development in a private repository, so no source or live-demo link is published.",
-    status: "In development",
-    workMeta: "React Native · Expo · Fastify · Prisma · PostGIS · Docker",
+    specs: [
+      {
+        label: "Mobile and web",
+        value: [
+          "React Native and Expo for discovery.",
+          "React and TypeScript for venue analytics.",
+        ],
+      },
+      {
+        label: "API and storage",
+        value: [
+          "Fastify and Prisma use PostgreSQL with PostGIS for the geospatial data layer.",
+        ],
+      },
+      {
+        label: "Audience workflows",
+        value: [
+          "The mobile client is the discovery surface for guests. The React dashboard is the analytics surface for venues.",
+          "Both use the same API and TypeScript domain models.",
+        ],
+      },
+      {
+        label: "Development environment",
+        value: [
+          "Docker provides a reproducible API and geospatial database setup. Prisma connects the Fastify service to persisted venue data.",
+        ],
+      },
+    ],
     imageAlt:
       "Boogie architecture connecting a mobile app, Fastify API, PostGIS database, and venue analytics dashboard",
     visualTitle: "Product & BI architecture",
-    visualBadge: "In development",
     visualLabels: [
       "Mobile App (Expo)",
       "Fastify + Prisma API",
       "PostGIS Geo DB",
       "Venue Analytics BI",
     ],
-    visualFooter:
-      "Location discovery → geospatial queries → venue analytics",
     media: {
       kind: "system",
       tone: "blue",

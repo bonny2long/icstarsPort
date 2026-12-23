@@ -6,7 +6,7 @@ export const education = [
     dates: "2026 – Present",
     current: true,
     details:
-      "Aon apprenticeship coursework covering business, networking, cybercrime and incident response, and information security systems analysis.",
+      "Business, networking, cybercrime and incident response, and information security systems analysis.",
   },
   {
     institution: "Ivy Tech Community College",

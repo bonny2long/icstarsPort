@@ -25,6 +25,7 @@ export default function ProductScreenshot({
         <figcaption
           className={"mt-3 text-sm leading-6 " + captionClassName}
         >
+          <span className="mb-1 block font-semibold">{title}</span>
           {caption}
         </figcaption>
       ) : null}

@@ -28,26 +28,10 @@ function Arrow({ label = "↓" }) {
 export default function SystemDiagram() {
   return (
     <figure
-      id="architecture"
-      aria-describedby="architecture-note"
-      className="scroll-mt-32 overflow-hidden border border-slate-800 bg-slate-950 p-5 text-white sm:p-7"
+      className="overflow-hidden rounded-[1.25rem] border border-slate-800 bg-slate-950 p-5 text-white sm:p-7"
     >
-      <figcaption className="flex flex-col gap-2 border-b border-white/10 pb-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-teal-200">
-            Conceptual architecture
-          </p>
-          <p className="mt-2 text-lg font-semibold">
-            Media flow and ownership boundaries
-          </p>
-        </div>
-        <p
-          id="architecture-note"
-          className="max-w-md text-xs leading-5 text-slate-400"
-        >
-          Cleaner consumes move evidence after organization. It never sits in
-          BM Radio’s playback path.
-        </p>
+      <figcaption className="border-b border-white/10 pb-4 text-base font-semibold text-white">
+        Media flow and service boundaries
       </figcaption>
 
       <div className="mx-auto mt-7 max-w-4xl">

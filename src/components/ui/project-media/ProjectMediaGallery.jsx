@@ -1,75 +1,45 @@
+import ProjectMedia from "./ProjectMedia";
 import ProductCanvas from "./ProductCanvas";
 import ProductScreenshot from "./ProductScreenshot";
 
-const placements = [
-  "lg:col-span-7",
-  "lg:col-span-5",
-  "lg:col-span-8 lg:col-start-3",
-];
-
 export default function ProjectMediaGallery({ project }) {
-  if (!project.gallery?.length) {
-    return null;
-  }
-
-  const usesLightCanvas = project.media?.tone === "sand";
+  const headingId = project.slug + "-media-heading";
+  const tone = project.media?.tone;
+  const usesLightCanvas = tone === "sand";
 
   return (
-    <section aria-labelledby={project.slug + "-media-heading"}>
-      <div className="flex flex-col gap-3 border-t border-slate-300 pt-6 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">
-            Product details
-          </p>
-          <h2
-            id={project.slug + "-media-heading"}
-            className="mt-3 scroll-mt-32 text-3xl font-semibold tracking-tight text-slate-950"
-          >
-            Supporting interface evidence
-          </h2>
-        </div>
-        <p className="max-w-md text-sm leading-6 text-slate-600">
-          Each view highlights a different workflow instead of repeating the
-          same generic screenshot frame.
-        </p>
+    <section className="min-w-0" aria-labelledby={headingId}>
+      <h2 id={headingId} className="scroll-mt-32 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+        Product workflow
+      </h2>
+      <div className="mt-4">
+        <ProjectMedia project={project} variant="hero" />
+        {project.visualCaption ? (
+          <p className="mt-3 max-w-prose text-sm leading-6 text-slate-700">{project.visualCaption}</p>
+        ) : null}
       </div>
-
-      <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {project.gallery.map((item, index) => (
-          <ProductCanvas
-            key={project.slug + "-" + item.title}
-            className={
-              "rounded-[1.25rem] p-3 sm:p-4 " +
-              (project.gallery.length === 1
-                ? "lg:col-span-12"
-                : project.gallery.length >= 4
-                  ? "lg:col-span-6"
-                  : placements[index] ?? "lg:col-span-6")
-            }
-            tone={project.media?.tone}
-          >
-            <ProductScreenshot
-              alt={item.alt}
-              caption={item.caption}
-              captionClassName={
-                usesLightCanvas ? "text-slate-600" : "text-slate-300"
-              }
-              image={item.image}
-              frameClassName={item.frameClassName}
-              imageClassName={item.imageClassName}
-              title={item.title}
-            />
-            <p
-              className={
-                "mt-3 text-sm font-semibold " +
-                (usesLightCanvas ? "text-slate-950" : "text-white/90")
-              }
-            >
-              {item.title}
-            </p>
-          </ProductCanvas>
-        ))}
-      </div>
+      {project.gallery?.length ? (
+        <ul
+          aria-label="Supporting screens"
+          className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:pb-0 lg:grid-cols-3"
+        >
+          {project.gallery.map((item) => (
+            <li key={item.title} className="w-[86%] min-w-0 shrink-0 snap-start sm:w-auto">
+              <ProductCanvas className="h-full rounded-[1.25rem] p-3 sm:p-4" tone={tone}>
+                <ProductScreenshot
+                  alt={item.alt}
+                  caption={item.caption}
+                  captionClassName={usesLightCanvas ? "text-slate-700" : "text-slate-200"}
+                  frameClassName={item.frameClassName}
+                  image={item.image}
+                  imageClassName={item.imageClassName}
+                  title={item.title}
+                />
+              </ProductCanvas>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </section>
   );
 }

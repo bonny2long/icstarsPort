@@ -64,7 +64,7 @@ export default function Navbar() {
                 variant="secondary"
                 className="ml-1 px-4 py-2"
               >
-                Resume
+                Résumé
               </Button>
             </div>
 
@@ -110,7 +110,7 @@ export default function Navbar() {
               onClick={closeMenuAndFocusToggle}
               variant="secondary"
             >
-              Download Resume
+              Download résumé
             </Button>
           </div>
         </div>
