@@ -10,11 +10,11 @@ import WorkDetail from "./pages/WorkDetail";
 
 export default function App() {
   return (
-    <div className="min-h-screen text-slate-900">
+    <div className="text-slate-900">
       <ScrollManager />
       <Navbar />
 
-      <main className="overflow-x-clip pt-24 sm:pt-28">
+      <main className="pt-4 sm:pt-6 xl:pt-28">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/work" element={<Work />} />

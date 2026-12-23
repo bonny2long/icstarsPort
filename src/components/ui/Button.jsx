@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 const baseClassName =
-  "inline-flex items-center justify-center gap-2 rounded-full border text-sm font-semibold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent";
+  "inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-full border text-center text-sm font-semibold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent lg:min-h-0 [&>svg]:shrink-0";
 
 const variants = {
   primary:
@@ -43,6 +43,7 @@ export default function Button({
         target={target ?? (download || !isExternal ? "_self" : "_blank")}
         rel={rel ?? (download || !isExternal ? undefined : "noopener noreferrer")}
         download={download || undefined}
+        onClick={onClick}
       >
         {children}
       </a>

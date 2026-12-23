@@ -38,7 +38,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-slate-200/80 bg-white/80 backdrop-blur-sm">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-5 sm:py-16 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(360px,0.75fr)] lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(360px,0.75fr)] lg:gap-16">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-teal-700">
               {profile.name}
@@ -60,17 +60,17 @@ export default function Footer() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 border-t border-slate-200 pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+          <div className="grid grid-cols-2 gap-4 border-t border-slate-200 pt-7 sm:gap-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
             <nav aria-label="Footer navigation">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
                 Explore
               </p>
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-3 space-y-1 lg:mt-5 lg:space-y-3">
                 {footerNavigation.map((item) => (
                   <li key={item.label}>
                     <Link
                       to={item.to}
-                      className="text-sm font-semibold text-slate-700 hover:text-teal-700"
+                      className="flex min-h-11 items-center text-sm font-semibold text-slate-700 hover:text-teal-700 lg:inline lg:min-h-0"
                     >
                       {item.label}
                     </Link>
@@ -83,7 +83,7 @@ export default function Footer() {
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
                 Connect
               </p>
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-3 space-y-1 lg:mt-5 lg:space-y-3">
                 {professionalLinks.map((item) => (
                   <li key={item.label}>
                     <a
@@ -91,7 +91,7 @@ export default function Footer() {
                       download={item.download || undefined}
                       target={item.external ? "_blank" : undefined}
                       rel={item.external ? "noopener noreferrer" : undefined}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-teal-700"
+                      className="flex min-h-11 items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-teal-700 lg:inline-flex lg:min-h-0"
                     >
                       {item.label}
                       {item.external ? (

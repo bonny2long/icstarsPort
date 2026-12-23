@@ -10,21 +10,26 @@ function PreviewModal({ alt, image, onClose, title }) {
       if (event.key === "Escape") {
         onClose();
       }
+      if (event.key === "Tab") {
+        event.preventDefault();
+        closeButtonRef.current?.focus();
+      }
     };
 
+    const previousOverflow = document.body.style.overflow;
     document.addEventListener("keydown", onKeyDown);
     document.body.style.overflow = "hidden";
     closeButtonRef.current?.focus();
 
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
   }, [onClose]);
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/88 px-4 py-6 backdrop-blur-sm"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/88 px-4 py-4 backdrop-blur-sm sm:py-6"
       onClick={onClose}
       role="presentation"
     >
@@ -45,15 +50,15 @@ function PreviewModal({ alt, image, onClose, title }) {
           <X className="h-5 w-5" />
         </button>
 
-        <div className="flex min-h-[50vh] max-h-[88vh] flex-col">
-          <div className="border-b border-white/10 px-5 py-4 pr-16 sm:px-6">
+        <div className="flex min-h-[50dvh] max-h-[min(88dvh,calc(100dvh-3rem))] flex-col overflow-y-auto overscroll-contain">
+          <div className="shrink-0 border-b border-white/10 px-5 py-4 pr-16 sm:pl-6">
             <p className="text-sm font-semibold text-white">{title}</p>
           </div>
           <div className="flex flex-1 items-center justify-center bg-[radial-gradient(circle_at_top,rgba(148,163,184,0.18),transparent_40%)] p-4 sm:p-6">
             <img
               src={image}
               alt={alt}
-              className="max-h-[74vh] w-auto max-w-full object-contain"
+              className="max-h-[min(74dvh,max(4rem,calc(100dvh-10rem)))] w-auto max-w-full object-contain"
             />
           </div>
         </div>
@@ -76,7 +81,7 @@ export default function ProjectImagePreview({
   const triggerRef = useRef(null);
   const closePreview = () => {
     setIsOpen(false);
-    window.requestAnimationFrame(() => triggerRef.current?.focus());
+    window.requestAnimationFrame(() => triggerRef.current?.focus({ preventScroll: true }));
   };
   const triggerClasses = [
     "relative block w-full overflow-hidden bg-slate-950 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2",

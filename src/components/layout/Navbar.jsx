@@ -1,5 +1,5 @@
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { profile } from "../../data/profile";
 import Button from "../ui/Button";
@@ -13,24 +13,34 @@ const navItems = [
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const toggleRef = useRef(null);
   const location = useLocation();
   const contactIsActive =
     location.pathname === "/about" && location.hash === "#contact";
   const closeMenu = () => setIsMenuOpen(false);
+  const closeMenuAndFocusToggle = () => {
+    closeMenu();
+    toggleRef.current?.focus();
+  };
 
   return (
     <nav
       aria-label="Primary navigation"
-      className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 lg:px-8"
+      className="sticky top-0 z-50 px-4 pt-4 sm:px-5 lg:px-8 xl:fixed xl:inset-x-0"
+      onKeyDown={(event) => {
+        if (isMenuOpen && event.key === "Escape") {
+          closeMenuAndFocusToggle();
+        }
+      }}
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="relative mx-auto max-w-7xl">
         <div className="rounded-[1.75rem] border border-white/70 bg-white/80 px-4 py-3 shadow-[0_18px_60px_-40px_rgba(15,23,42,0.45)] backdrop-blur-xl sm:px-6">
-          <div className="flex items-center justify-between gap-6">
+          <div className="flex items-center justify-between gap-3 sm:gap-6">
             <Link to="/" onClick={closeMenu} className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 sm:tracking-[0.24em]">
                 {profile.name}
               </p>
-              <p className="mt-1 truncate text-base font-semibold tracking-tight text-slate-950 sm:text-lg">
+              <p className="mt-1 text-xs font-semibold tracking-tight text-slate-950 sm:text-lg xl:truncate">
                 {profile.headline}
               </p>
             </Link>
@@ -59,8 +69,9 @@ export default function Navbar() {
             </div>
 
             <button
+              ref={toggleRef}
               type="button"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-900 transition hover:border-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 xl:hidden"
+              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-900 transition hover:border-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 xl:hidden"
               onClick={() => setIsMenuOpen((value) => !value)}
               aria-controls="mobile-navigation"
               aria-label="Toggle navigation menu"
@@ -69,39 +80,39 @@ export default function Navbar() {
               {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
+        </div>
 
-          {isMenuOpen ? (
-            <div
-              id="mobile-navigation"
-              className="mt-4 border-t border-slate-200 pt-4 xl:hidden"
+        <div
+          id="mobile-navigation"
+          hidden={!isMenuOpen}
+          className="absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-3xl border border-white/70 bg-white/95 p-4 shadow-lg backdrop-blur-xl xl:hidden"
+        >
+          <div className="flex flex-col gap-2">
+            {navItems.map((item) => (
+              <MobileNavItem
+                key={item.to}
+                label={item.label}
+                onClick={closeMenu}
+                suppressActive={item.to === "/about" && contactIsActive}
+                to={item.to}
+              />
+            ))}
+            <ContactAction
+              className="mt-2 w-full justify-center"
+              isActive={contactIsActive}
+              mobile
+              onClick={closeMenu}
+            />
+            <Button
+              className="w-full justify-center"
+              href={profile.resumeHref}
+              download
+              onClick={closeMenuAndFocusToggle}
+              variant="secondary"
             >
-              <div className="flex flex-col gap-2">
-                {navItems.map((item) => (
-                  <MobileNavItem
-                    key={item.to}
-                    label={item.label}
-                    onClick={closeMenu}
-                    suppressActive={item.to === "/about" && contactIsActive}
-                    to={item.to}
-                  />
-                ))}
-                <ContactAction
-                  className="mt-2 w-full justify-center"
-                  isActive={contactIsActive}
-                  mobile
-                  onClick={closeMenu}
-                />
-                <Button
-                  className="w-full justify-center"
-                  href={profile.resumeHref}
-                  download
-                  variant="secondary"
-                >
-                  Download Resume
-                </Button>
-              </div>
-            </div>
-          ) : null}
+              Download Resume
+            </Button>
+          </div>
         </div>
       </div>
     </nav>
@@ -173,7 +184,7 @@ function MobileNavItem({
         const showActive = isActive && !suppressActive;
 
         return [
-          "rounded-2xl px-4 py-3 text-sm font-semibold transition",
+          "rounded-2xl px-4 py-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-slate-500",
           showActive
             ? "bg-slate-950 text-white"
             : "bg-slate-50 text-slate-700 hover:bg-slate-100 hover:text-slate-950",

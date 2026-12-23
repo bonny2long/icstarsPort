@@ -22,7 +22,7 @@ export default function NasCaseStudy({ project }) {
               {project.status}
             </span>
           </div>
-          <h1 className="mt-6 max-w-4xl text-4xl font-semibold leading-[1.02] tracking-[-0.045em] text-slate-950 sm:text-5xl lg:text-6xl">
+          <h1 className="mt-6 max-w-4xl text-3xl font-semibold leading-[1.02] tracking-[-0.045em] text-slate-950 sm:text-5xl lg:text-6xl">
             {project.title}
           </h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-700 sm:text-xl">
@@ -38,7 +38,7 @@ export default function NasCaseStudy({ project }) {
         </Card>
       </header>
 
-      <section className="mt-16" aria-labelledby="bm-radio-product-heading">
+      <section className="mt-12 sm:mt-16" aria-labelledby="bm-radio-product-heading">
         <div className="grid gap-7 lg:grid-cols-[minmax(240px,0.58fr)_minmax(0,1.42fr)] lg:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-violet-700">

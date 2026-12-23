@@ -7,23 +7,23 @@ function SystemMap({ project }) {
   return (
     <div
       aria-label={project.imageAlt}
-      className="flex min-h-[20rem] flex-col justify-between p-6 text-white"
+      className="flex min-w-0 flex-col justify-between p-3 text-white sm:min-h-[20rem] sm:p-6"
       role="img"
     >
-      <div className="flex items-center justify-between gap-4 text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-teal-200">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-teal-200 sm:justify-between">
         <span>{project.visualTitle ?? "System map"}</span>
         <span className="rounded-full border border-emerald-300/30 bg-emerald-300/10 px-2.5 py-1 text-emerald-200">
           {project.visualBadge ?? project.status ?? "Architecture"}
         </span>
       </div>
-      <div className="my-6 grid grid-cols-2 gap-3">
+      <div className="my-6 grid grid-cols-2 gap-2 sm:gap-3">
         {project.visualLabels?.map((label, index) => (
           <div
             key={label}
             className={
               index === 2
-                ? "border border-violet-300/45 bg-violet-300/15 px-3 py-4 text-center text-sm font-semibold text-violet-100"
-                : "border border-white/12 bg-white/6 px-3 py-4 text-center text-sm font-semibold text-slate-200"
+                ? "border border-violet-300/45 bg-violet-300/15 px-2 py-3 text-center text-sm font-semibold wrap-anywhere text-violet-100 sm:px-3 sm:py-4"
+                : "border border-white/12 bg-white/6 px-2 py-3 text-center text-sm font-semibold wrap-anywhere text-slate-200 sm:px-3 sm:py-4"
             }
           >
             {label}

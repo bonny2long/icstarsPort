@@ -13,14 +13,14 @@ export default function ProjectCard({ featured = false, project }) {
     >
       <div
         className={
-          "grid h-full gap-6 " +
-          (featured ? "lg:grid-cols-[1.08fr_0.92fr] lg:items-center" : "")
+          "grid h-full grid-cols-1 gap-6 " +
+          (featured ? "lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center" : "")
         }
       >
         <ProjectVisual compact={!featured} project={project} />
 
-        <div className="flex h-full flex-col py-2">
-          <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="flex h-full min-w-0 flex-col py-2">
+          <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2 lg:justify-between">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
               {project.eyebrow}
             </p>
@@ -54,7 +54,7 @@ export default function ProjectCard({ featured = false, project }) {
             ))}
           </ul>
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3 max-lg:empty:hidden">
             {project.liveHref ? (
               <Button
                 href={project.liveHref}
@@ -79,7 +79,7 @@ export default function ProjectCard({ featured = false, project }) {
 
           <Link
             to={"/work/" + project.slug}
-            className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-slate-950 transition group-hover:text-teal-700"
+            className="mt-auto inline-flex min-h-11 items-center gap-2 pt-3 text-sm font-semibold text-slate-950 transition group-hover:text-teal-700 lg:min-h-0 lg:pt-6"
           >
             View case study
             <ArrowRight className="h-4 w-4" />

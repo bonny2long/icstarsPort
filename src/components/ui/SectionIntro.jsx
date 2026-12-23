@@ -8,7 +8,7 @@ export default function SectionIntro({
   eyebrowClassName = "",
   experimental = false,
   subtitle,
-  subtitleClassName = "",
+  subtitleClassName = "text-slate-600",
   titleClassName = "",
   title,
   titleAs = "h2",
@@ -17,7 +17,7 @@ export default function SectionIntro({
   const alignment = align === "center" ? "mx-auto text-center" : "text-left";
 
   return (
-    <div className={`max-w-3xl ${alignment} ${className}`}>
+    <div className={`min-w-0 max-w-3xl ${alignment} ${className}`}>
       {eyebrow ? (
         <p
           className={`mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-slate-500 ${eyebrowClassName}`}
@@ -38,14 +38,14 @@ export default function SectionIntro({
         createElement(
           titleAs,
           {
-            className: `text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl ${titleClassName}`,
+            className: `text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl max-sm:text-balance ${titleClassName}`,
           },
           title,
         )}
 
       {subtitle ? (
         <p
-          className={`mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg ${subtitleClassName}`}
+          className={`mt-5 max-w-2xl text-base leading-7 sm:text-lg ${subtitleClassName}`}
         >
           {subtitle}
         </p>

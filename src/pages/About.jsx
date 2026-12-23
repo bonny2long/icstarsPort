@@ -81,7 +81,7 @@ export default function About() {
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
               About
             </p>
-            <h1 className="mt-6 max-w-4xl text-4xl font-semibold leading-[1.02] tracking-[-0.045em] text-slate-950 sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 max-w-4xl text-3xl font-semibold leading-[1.02] tracking-[-0.045em] text-slate-950 sm:text-5xl lg:text-6xl">
               {profile.philosophy}
             </h1>
             <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-700 sm:text-xl">
@@ -103,7 +103,7 @@ export default function About() {
             <img
               src={leadershipImages.headshot}
               alt="Portrait of Bonny Makaniankhondo"
-              className="h-[28rem] w-full object-cover object-top"
+              className="aspect-[4/5] w-full object-cover object-top sm:aspect-auto sm:h-[28rem]"
             />
           </figure>
         </div>
@@ -270,11 +270,11 @@ export default function About() {
                   <Icon className="h-5 w-5 shrink-0 text-teal-200" />
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold">{action.label}</span>
-                    <span className="mt-1 block truncate text-sm text-slate-400">
+                    <span className="mt-1 block wrap-anywhere text-sm text-slate-400 lg:truncate">
                       {action.value}
                     </span>
                   </span>
-                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-1" />
                 </a>
               );
             })}

@@ -8,15 +8,19 @@ import { education, professionalDevelopment } from "../data/education";
 import { experience, priorExperience } from "../data/experience";
 import { skillGroups } from "../data/skills";
 
-function ExperienceEntry({ entry, headingAs = "h2", index }) {
+function ExperienceEntry({ compact = false, entry, headingAs = "h2", index }) {
+  const columns = compact
+    ? "xl:grid-cols-[11rem_minmax(0,1fr)] xl:gap-8"
+    : "md:grid-cols-[11rem_minmax(0,1fr)] md:gap-8";
+
   return (
-    <article className="relative grid gap-5 pb-12 last:pb-0 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-8">
-      <div className="md:text-right">
+    <article className={`relative grid min-w-0 grid-cols-1 gap-4 pb-10 last:pb-0 sm:pb-12 ${columns}`}>
+      <div className={compact ? "xl:text-right" : "md:text-right"}>
         <p className="text-sm font-semibold text-slate-950">{entry.dates}</p>
         <p className="mt-1 text-xs text-slate-500">{entry.location}</p>
       </div>
 
-      <div className="relative border-l border-slate-300 pl-7 sm:pl-9">
+      <div className="relative min-w-0 border-l border-slate-300 pl-5 sm:pl-9">
         <span className="absolute -left-[0.43rem] top-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-stone-50 bg-teal-600 ring-4 ring-teal-100" />
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-slate-500">
@@ -32,7 +36,7 @@ function ExperienceEntry({ entry, headingAs = "h2", index }) {
           headingAs,
           {
             className:
-              "mt-3 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl",
+              "mt-3 text-xl font-semibold tracking-tight text-slate-950 sm:text-3xl",
           },
           entry.role,
         )}
@@ -48,7 +52,7 @@ function ExperienceEntry({ entry, headingAs = "h2", index }) {
             {entry.bullets.map((bullet) => (
               <li key={bullet} className="flex gap-3">
                 <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500" />
-                <span>{bullet}</span>
+                <span className="min-w-0">{bullet}</span>
               </li>
             ))}
           </ul>
@@ -83,7 +87,7 @@ export default function Experience() {
             eyebrow="Experience"
             title="Building range across software, data, analytics, and real-world systems."
             titleAs="h1"
-            titleClassName="!text-4xl sm:!text-5xl"
+            titleClassName="!text-3xl sm:!text-5xl"
             subtitle="My current work adds enterprise analytics development to a background in full-stack engineering, client delivery, electrical systems, and industrial operations."
           />
           <Card eyebrow="Current chapter" title="Aon · Chicago">
@@ -137,7 +141,7 @@ export default function Experience() {
                   {group.skills.map((skill) => (
                     <li
                       key={skill}
-                      className="rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-700"
+                      className="max-w-full rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-700"
                     >
                       {skill}
                     </li>
@@ -166,6 +170,7 @@ export default function Experience() {
             {priorExperience.map((entry, index) => (
               <ExperienceEntry
                 key={entry.company}
+                compact
                 entry={entry}
                 headingAs="h3"
                 index={index + experience.length}

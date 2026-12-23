@@ -49,8 +49,8 @@ export default function Home() {
   return (
     <>
       <Section className="pt-4 sm:pt-8">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)] lg:items-center">
-          <div className="max-w-[46rem]">
+        <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)] lg:items-center">
+          <div className="min-w-0 max-w-[46rem]">
             <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
               <span>{profile.shortHeadline}</span>
               <span className="hidden h-px w-10 bg-slate-300 sm:block" />
@@ -60,7 +60,7 @@ export default function Home() {
               </span>
             </div>
 
-            <h1 className="mt-7 break-words text-5xl font-semibold leading-[0.9] tracking-[-0.055em] text-slate-950 sm:text-6xl md:text-7xl lg:text-[4.6rem] xl:text-[5rem]">
+            <h1 className="mt-6 break-words text-[clamp(2.375rem,10.5vw,3.125rem)] font-semibold leading-[0.9] tracking-[-0.055em] text-slate-950 sm:mt-7 sm:text-6xl md:text-7xl lg:text-[clamp(3.75rem,5.75vw,4.6rem)] xl:text-[5rem]">
               <span className="block">Bonny</span>
               {" "}
               <span className="block">Makaniankhondo</span>
@@ -73,6 +73,16 @@ export default function Home() {
               sizes={[
                 {
                   minWidth: 0,
+                  fontFamily: '"Instrument Serif"',
+                  fontSize: 30,
+                  fontStyle: "italic",
+                  fontWeight: 400,
+                  idealLines: 3,
+                  letterSpacing: "-0.03em",
+                  lineHeight: 34,
+                },
+                {
+                  minWidth: 345,
                   fontFamily: '"Instrument Serif"',
                   fontSize: 34,
                   fontStyle: "italic",
@@ -154,12 +164,10 @@ export default function Home() {
         </div>
 
         <div className="mt-14 grid overflow-hidden rounded-[1.5rem] border border-slate-200/80 bg-white/75 sm:grid-cols-2 lg:grid-cols-4">
-          {proofPoints.map(([label, value], index) => (
+          {proofPoints.map(([label, value]) => (
             <div
               key={value}
-              className={`px-5 py-5 ${
-                index ? "border-t border-slate-200/80 sm:border-l sm:border-t-0" : ""
-              } ${index === 2 ? "sm:border-l-0 lg:border-l" : ""}`}
+              className="border-slate-200/80 px-5 py-5 not-first:border-t sm:even:border-l sm:nth-2:border-t-0 lg:not-first:border-l lg:not-first:border-t-0"
             >
               <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-teal-700">
                 {label}
@@ -197,7 +205,7 @@ export default function Home() {
 
         {secondaryProject ? (
           <Card
-            className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"
+            className="mt-6 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between"
             eyebrow="Also building"
             title={secondaryProject.title}
           >
@@ -241,7 +249,7 @@ export default function Home() {
             <img
               src={leadershipImages.unitedTeam}
               alt="Bonny and his team after the United Airlines client project"
-              className="h-80 w-full object-cover sm:h-96"
+              className="aspect-[4/3] w-full object-cover sm:aspect-auto sm:h-96"
               loading="lazy"
             />
             <div className="border-t border-white/10 p-6 text-white sm:p-7">

@@ -42,7 +42,7 @@ export default function ProjectCaseStudy({ project }) {
 
   return (
     <article id={project.slug} className="scroll-mt-32">
-      <header className="grid gap-9 lg:grid-cols-12 lg:items-center">
+      <header className="grid grid-cols-1 gap-7 sm:gap-9 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-5">
           <div className="flex flex-wrap items-center gap-3">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
@@ -55,7 +55,7 @@ export default function ProjectCaseStudy({ project }) {
             ) : null}
           </div>
 
-          <h1 className="mt-5 text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-slate-950 sm:text-5xl">
+          <h1 className="mt-5 text-3xl font-semibold leading-[1.02] tracking-[-0.04em] text-slate-950 sm:text-5xl">
             {project.title}
           </h1>
           <p className="mt-6 text-lg leading-8 text-slate-700">
@@ -68,7 +68,7 @@ export default function ProjectCaseStudy({ project }) {
           ) : null}
 
           {links.length ? (
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap">
               {links.map((link) => (
                 <Button
                   key={link.label}
@@ -106,7 +106,7 @@ export default function ProjectCaseStudy({ project }) {
         <p className="text-lg leading-8 text-slate-700">{project.problem}</p>
       </section>
 
-      <div className="mt-14 grid gap-10 lg:grid-cols-2">
+      <div className="mt-10 grid gap-7 sm:mt-14 lg:grid-cols-2 lg:gap-10">
         <DetailBlock
           items={project.system}
           text={project.systemText}
