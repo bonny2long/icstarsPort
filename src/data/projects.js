@@ -13,7 +13,6 @@ import timeLedgerBillingImage from "../assets/projects/time-ledger/time-ledger-b
 import timeLedgerClientsImage from "../assets/projects/time-ledger/time-ledger-clients.png";
 import timeLedgerInsightsImage from "../assets/projects/time-ledger/time-ledger-insights.png";
 import timeLedgerProjectsImage from "../assets/projects/time-ledger/time-ledger-projects.png";
-import timeLedgerSignInImage from "../assets/projects/time-ledger/time-ledger-sign-in.png";
 import timeLedgerTimesheetsImage from "../assets/projects/time-ledger/time-ledger-timesheets.png";
 import unitedImage from "../assets/photos/dasha.png";
 import bmRadioAudiobookImage from "../assets/projects/bm-radio/bm-radio-audiobook.jpg";
@@ -123,6 +122,7 @@ export const projects = [
     ],
     image: timeLedgerTimesheetsImage,
     imageAlt: "Time Ledger weekly timesheet workspace",
+    workflowTitle: "Weekly Log",
     media: {
       kind: "dashboard",
       tone: "ink",
@@ -158,13 +158,6 @@ export const projects = [
         title: "Client-first projects",
         caption:
           "Choose an active client before creating a project.",
-      },
-      {
-        image: timeLedgerSignInImage,
-        alt: "Time Ledger secure workspace sign-in screen",
-        title: "Workspace access",
-        caption:
-          "Sign in with Google or email, create an account, or recover access.",
       },
     ],
   },
@@ -379,6 +372,7 @@ export const projects = [
     ],
     image: syncUpDashboardImage,
     imageAlt: "ICAA Headquarters dashboard interface",
+    workflowTitle: "Headquarters dashboard",
     media: {
       kind: "workflow",
       tone: "sand",
@@ -471,6 +465,7 @@ export const projects = [
     ],
     image: unitedImage,
     imageAlt: "United Airlines customer analytics dashboard interface",
+    workflowTitle: "Customer insights dashboard",
     media: {
       kind: "data",
       tone: "blue",
@@ -669,6 +664,7 @@ export const projects = [
           image: chefBonBonCookBuilderImage,
           label: "Build from ingredients",
           alt: "Chef BonBon ingredient and cooking-method builder",
+          caption: "Choose ingredients and a cooking method to start a recipe.",
         },
         {
           image: chefBonBonRecipeDetailImage,
@@ -680,6 +676,7 @@ export const projects = [
           image: chefBonBonCookModeImage,
           label: "Guided cook mode",
           alt: "Chef BonBon step-by-step cook mode with an integrated timer action",
+          caption: "Follow the recipe one step at a time and start a timer.",
         },
       ],
     },
@@ -690,9 +687,6 @@ export const projects = [
         title: "Recipe generation",
         caption:
           "Follow the stages of recipe generation after submitting your ingredients.",
-        frameClassName: "aspect-[45/64]",
-        imageClassName:
-          "absolute left-0 top-0 h-auto w-full max-w-none -translate-y-[9.8%]",
       },
       {
         image: chefBonBonSavedRecipesImage,
@@ -700,9 +694,6 @@ export const projects = [
         title: "Searchable saved library",
         caption:
           "Filter saved food and drink recipes by category or cooking method.",
-        frameClassName: "aspect-[45/64]",
-        imageClassName:
-          "absolute left-0 top-0 h-auto w-full max-w-none -translate-y-[9.8%]",
       },
       {
         image: chefBonBonProfileImage,
@@ -710,9 +701,6 @@ export const projects = [
         title: "Profiles and sharing",
         caption:
           "Browse shared recipes, reactions, comments, and cook-photo posts from a profile.",
-        frameClassName: "aspect-[45/64]",
-        imageClassName:
-          "absolute left-0 top-0 h-auto w-full max-w-none -translate-y-[9.8%]",
       },
       {
         image: chefBonBonCookTimerImage,
@@ -720,9 +708,6 @@ export const projects = [
         title: "Step timers",
         caption:
           "Run a step timer while keeping the checklist and serving size in view.",
-        frameClassName: "aspect-[45/64]",
-        imageClassName:
-          "absolute left-0 top-0 h-auto w-full max-w-none -translate-y-[9.8%]",
       },
     ],
     liveHref: "https://chefbonbon.com/",
@@ -788,6 +773,7 @@ export const projects = [
       },
     ],
     image: nanoDashDesktopImage,
+    workflowTitle: "Device library",
     imageAlt:
       "NanoDash Windows desktop interface showing an iPod nano library, device status, and recovery guidance",
     media: {

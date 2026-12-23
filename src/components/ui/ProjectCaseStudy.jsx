@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import Button from "./Button";
 import StatusBadge from "./StatusBadge";
-import ProjectMediaGallery from "./project-media/ProjectMediaGallery";
+import ProjectWorkflow from "./project-media/ProjectWorkflow";
 
 export default function ProjectCaseStudy({ architecture, nextProject, project }) {
   const { hash } = useLocation();
@@ -61,7 +61,7 @@ export default function ProjectCaseStudy({ architecture, nextProject, project })
       </section>
 
       <div className="mt-10 sm:mt-12">
-        <ProjectMediaGallery project={project} />
+        <ProjectWorkflow project={project} />
       </div>
 
       <section className="mt-10 sm:mt-14" aria-labelledby="decisions-heading">

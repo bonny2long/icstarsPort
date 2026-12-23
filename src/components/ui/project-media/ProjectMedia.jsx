@@ -3,29 +3,33 @@ import MobileAppShowcase from "./MobileAppShowcase";
 import ProductCanvas from "./ProductCanvas";
 import ProductScreenshot from "./ProductScreenshot";
 
-function SystemMap({ project }) {
+export function SystemMap({ project, light = false }) {
   return (
-    <div
+    <span
       aria-label={project.imageAlt}
-      className="min-w-0 p-3 text-white sm:p-6"
+      className={`block min-w-0 p-3 sm:p-6 ${light ? "text-slate-950" : "text-white"}`}
       role="img"
     >
-      <p className="text-xs font-semibold text-teal-200">{project.visualTitle}</p>
-      <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-3">
+      <span className={`block text-xs font-semibold ${light ? "text-teal-800" : "text-teal-200"}`}>
+        {project.visualTitle}
+      </span>
+      <span className="mt-4 grid grid-cols-2 gap-2 sm:gap-3">
         {project.visualLabels?.map((label, index) => (
-          <div
+          <span
             key={label}
-            className={
-              index === 2
-                ? "border border-violet-300/45 bg-violet-300/15 px-2 py-3 text-center text-sm font-semibold wrap-anywhere text-violet-100 sm:px-3 sm:py-4"
-                : "border border-white/12 bg-white/6 px-2 py-3 text-center text-sm font-semibold wrap-anywhere text-slate-200 sm:px-3 sm:py-4"
-            }
+            className={`rounded-lg border px-2 py-3 text-center text-sm font-semibold wrap-anywhere sm:px-3 sm:py-4 ${
+              light
+                ? "border-slate-200 bg-white text-slate-800"
+                : index === 2
+                  ? "border-violet-300/45 bg-violet-300/15 text-violet-100"
+                  : "border-white/12 bg-white/6 text-slate-200"
+            }`}
           >
             {label}
-          </div>
+          </span>
         ))}
-      </div>
-    </div>
+      </span>
+    </span>
   );
 }
 
@@ -50,9 +54,9 @@ export default function ProjectMedia({ project, variant = "hero" }) {
       <ProductCanvas className={mobileCanvasClassName} tone={media.tone}>
         <div className={isCard ? "w-full max-w-[75%]" : "min-w-0"}>
           {media.kind === "mobile-stack" ? (
-            <MobileProductStack compact={compact} images={media.images} />
+            <MobileProductStack images={media.images} />
           ) : (
-            <MobileAppShowcase compact={compact} screens={media.screens} />
+            <MobileAppShowcase screens={media.screens} />
           )}
         </div>
       </ProductCanvas>

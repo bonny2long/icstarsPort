@@ -1,8 +1,7 @@
-import { Menu, X } from "lucide-react";
+import { FileText, Menu, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { profile } from "../../data/profile";
-import Button from "../ui/Button";
 
 const navItems = [
   { label: "Home", to: "/" },
@@ -34,7 +33,7 @@ export default function Navbar() {
       }}
     >
       <div className="relative mx-auto max-w-7xl">
-        <div className="rounded-[1.75rem] border border-white/70 bg-white/80 px-4 py-3 shadow-[0_18px_60px_-40px_rgba(15,23,42,0.45)] backdrop-blur-xl sm:px-6">
+        <div className="rounded-[1.75rem] border border-white/70 border-b-slate-200/80 bg-white/85 px-4 py-3 shadow-[0_18px_60px_-40px_rgba(15,23,42,0.45)] backdrop-blur-md sm:px-6">
           <div className="flex items-center justify-between gap-3 sm:gap-6">
             <Link to="/" onClick={closeMenu} className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 sm:tracking-[0.24em]">
@@ -58,14 +57,7 @@ export default function Navbar() {
                 className="ml-2"
                 isActive={contactIsActive}
               />
-              <Button
-                href={profile.resumeHref}
-                download
-                variant="secondary"
-                className="ml-1 px-4 py-2"
-              >
-                Résumé
-              </Button>
+              <ResumeLink />
             </div>
 
             <button
@@ -103,19 +95,25 @@ export default function Navbar() {
               mobile
               onClick={closeMenu}
             />
-            <Button
-              className="w-full justify-center"
-              href={profile.resumeHref}
-              download
-              onClick={closeMenuAndFocusToggle}
-              variant="secondary"
-            >
-              Download résumé
-            </Button>
+            <ResumeLink mobile onClick={closeMenuAndFocusToggle} />
           </div>
         </div>
       </div>
     </nav>
+  );
+}
+
+function ResumeLink({ mobile = false, onClick }) {
+  return (
+    <a
+      href={profile.resumeHref}
+      download
+      onClick={onClick}
+      className={`inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-sm font-semibold text-slate-700 underline-offset-4 hover:text-teal-800 hover:underline focus-visible:outline-2 focus-visible:outline-teal-700 ${mobile ? "w-full justify-center" : "ml-1"}`}
+    >
+      <FileText aria-hidden="true" className="size-4 shrink-0 text-slate-500" />
+      {mobile ? "Download résumé" : "Résumé"}
+    </a>
   );
 }
 
@@ -131,7 +129,7 @@ function NavItem({ label, suppressActive = false, to }) {
           "rounded-full px-4 py-2 text-sm font-semibold transition",
           showActive
             ? "bg-slate-950 text-white"
-            : "text-slate-600 hover:bg-slate-100 hover:text-slate-950",
+            : "text-slate-600 hover:text-teal-800",
         ].join(" ");
       }}
     >
